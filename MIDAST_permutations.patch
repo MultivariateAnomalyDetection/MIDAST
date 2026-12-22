@@ -1,0 +1,1070 @@
+diff --git a/MIDAST/src/multivariate_statistical_test_method.py b/MIDAST/src/multivariate_statistical_test_method.py
+--- a/MIDAST/src/multivariate_statistical_test_method.py
++++ b/MIDAST/src/multivariate_statistical_test_method.py
+@@ -223,44 +223,36 @@
+             gap (int): Gap between compared windows (l).
+             **kwargs: Additional arguments for the statistical test.
+         """
+-        if self.mode == "legacy":
++        if self.mode != "enhanced":
+             raise ValueError(
+                 "Calibration is only available in enhanced mode. "
+                 "Use mode='enhanced' in constructor."
+             )
+ 
+-        n_rows = df.shape[0]
+-        q = intra_window_step
+-
+-        # Extract all possible windows from calibration data
+-        window_span = (window_size - 1) * q + 1
+-        n_windows = (n_rows - window_span) // (window_span // 2) + 1
+-
+-        if n_windows < 2:
+-            raise ValueError("Calibration data too short. Need at least 2 windows.")
+-
+-        # Extract windows
+-        windows = []
+-        for i in range(n_windows):
+-            start = i * (window_span // 2)
+-            if start + window_span <= n_rows:
+-                windows.append(self._extract_window(df, start, window_size, q))
+-
+-        # Compute pairwise distances
++        from .block_permutation import positive_int
++        m = positive_int(window_size, "window_size")
++        q = positive_int(intra_window_step, "intra_window_step")
++        if not isinstance(gap, (int, np.integer)) or gap < 0:
++            raise ValueError("gap must be a nonnegative integer")
++        if n_calibration_pairs is not None:
++            positive_int(n_calibration_pairs, "n_calibration_pairs")
++        x = np.asarray(df)
++        if x.ndim == 1:
++            x = x[:, None]
++        span = (m-1)*q+1
++        # Each pair has the exact geometry of a monitored pair. No row is
++        # shared by distinct reference pairs. This path is offline only.
++        pair_length = 2*span+gap
+         distances = []
+-        n_pairs = 0
+-        max_pairs = n_calibration_pairs if n_calibration_pairs else len(windows) * (len(windows) - 1) // 2
+-
+-        for i in range(len(windows)):
+-            for j in range(i + 1, len(windows)):
+-                if n_pairs >= max_pairs:
+-                    break
+-                result = self._compute_test(windows[i], windows[j], **kwargs)
+-                distances.append(result[1])  # Store statistic/distance
+-                n_pairs += 1
+-            if n_pairs >= max_pairs:
++        for i in range(0,len(x)-pair_length+1,pair_length):
++            w1 = self._extract_window(x,i,m,q)
++            w2 = self._extract_window(x,i+span+gap,m,q)
++            distances.append(self._compute_test(w1,w2,**kwargs)[1])
++            if len(distances) == n_calibration_pairs:
+                 break
+-
++        if not distances:
++            raise ValueError("Reference must contain at least one complete pair")
++        self._reference_geometry = (m,q,gap)
+         self.calibration_distances = np.array(distances)
+         self.calibrated = True
+         self.window_size = window_size
+@@ -328,58 +320,55 @@
+         results_statistic = {}
+         results_pvalue = {}
+ 
+-        n_rows, dimension = df.shape
+-        q = intra_window_step
+-
+-        # Compute iteration range based on window parameters
+-        if q == 1 and gap == 0:
+-            # Legacy formula
+-            max_start = n_rows - 2 * window_size
++        from .block_permutation import BlockPermutation, positive_int
++        x = np.asarray(df)
++        if x.ndim == 1:
++            x = x[:, None]
++        if x.ndim != 2 or not x.shape[1]:
++            raise ValueError("df must be an observation matrix")
++        n_rows = len(x)
++        m = positive_int(window_size, "window_size")
++        q = positive_int(intra_window_step, "intra_window_step")
++        shift = positive_int(shift, "shift")
++        if not isinstance(gap, (int, np.integer)) or gap < 0:
++            raise ValueError("gap must be a nonnegative integer")
++        max_start = self._compute_max_index(n_rows, m, q, gap)
++        if max_start < 0:
++            raise ValueError("Data too short for the specified pair of windows")
++        block_size = kwargs.pop("block_size", None)
++        n_jobs = positive_int(kwargs.pop("n_jobs", 1), "n_jobs")
++        tester = None
++        if block_size is not None:
++            if use_empirical_pvalue:
++                raise ValueError("Select either a local permutation test or empirical calibration")
++            tester = BlockPermutation(self, m, block_size, **kwargs)
++        if n_jobs > 1 and (tester is None or not tester._plan(x.shape[1])[2]):
++            raise ValueError("Parallel offline scan requires exact block permutations")
++
++        def compare(ind):
++            left_last = ind + (m-1)*q
++            start2 = left_last + gap + 1
++            right_last = start2 + (m-1)*q
++            position = start2 if gap == 0 else (left_last + start2)//2
++            left = self._extract_window(x, ind, m, q)
++            right = self._extract_window(x, start2, m, q)
++            if tester is None:
++                pvalue, stat = self._compute_test(left, right, **kwargs)
++                if use_empirical_pvalue and self.calibrated:
++                    pvalue = self.compute_empirical_pvalue(stat)
++            else:
++                result = tester.test(left,right)
++                pvalue, stat = result.pvalue, result.statistic
++            return position, ind, right_last + 1, stat, pvalue
++
++        starts = range(0, max_start + 1, shift)
++        if n_jobs == 1:
++            rows = [compare(i) for i in starts]
+         else:
+-            # Enhanced formula
+-            max_start = self._compute_max_index(n_rows, window_size, q, gap)
+-
+-        if max_start <= 0:
+-            raise ValueError(
+-                f"Data too short for given parameters. Need at least "
+-                f"{2 * (window_size - 1) * q + gap + 2} rows, got {n_rows}."
+-            )
+-
+-        for ind in trange(0, max_start, shift):
+-            # Extract windows
+-            if q == 1 and gap == 0:
+-                # Legacy: consecutive windows
+-                values1 = df[ind : ind + window_size, :]
+-                values2 = df[ind + window_size : ind + 2 * window_size, :]
+-                position = int(ind + window_size)
+-            else:
+-                # Enhanced: sparse sampling with gap
+-                values1 = self._extract_window(df, ind, window_size, q)
+-                window2_start_idx = ind + (window_size - 1) * q + 1 + gap
+-                values2 = self._extract_window(df, window2_start_idx, window_size, q)
+-                window1_end = ind + (window_size - 1) * q
+-                position = int((window1_end + window2_start_idx) // 2)
+-
+-            # Compute test
+-            result = self._compute_test(values1, values2, **kwargs)
+-
+-            # Store results
+-            results_statistic[position] = result[1]
+-
+-            # Compute p-value (empirical or from test)
+-            if use_empirical_pvalue and self.calibrated:
+-                results_pvalue[position] = self.compute_empirical_pvalue(result[1])
+-            else:
+-                results_pvalue[position] = result[0]
+-
+-        results_df = pd.DataFrame()
+-        results_df["id"] = list(results_statistic.keys())
+-        results_df["id"] = results_df["id"].astype(int)
+-        results_df["window1_start"] = [el - window_size for el in results_statistic.keys()]
+-        results_df["window2_end"] = [el + window_size for el in results_statistic.keys()]
+-        results_df["statistic"] = list(results_statistic.values())
+-        results_df["pvalue"] = list(results_pvalue.values())
+-
++            from joblib import Parallel, delayed
++            rows = Parallel(n_jobs=n_jobs)(delayed(compare)(i) for i in starts)
++        results_df = pd.DataFrame(rows, columns=["id","window1_start","window2_end",
++                                                 "statistic","pvalue"])
+         return results_df
+ 
+     def fit(
+@@ -409,6 +398,8 @@
+         Returns:
+             pd.DataFrame: Results containing statistics and p-values for each window.
+         """
++        if use_empirical_pvalue and self.calibrated and (window_size,intra_window_step,gap) != self._reference_geometry:
++            raise ValueError("Calibration and monitoring must use the same window geometry")
+         if use_empirical_pvalue and not self.calibrated:
+             raise ValueError(
+                 "Cannot use empirical p-values without calibration. "
+@@ -461,6 +452,10 @@
+         Returns:
+             Union[list, pd.DataFrame, None]: Change points as a list or DataFrame, or None if no change points are found.
+         """
++        from .block_permutation import positive_int
++        positive_int(persistence_r, "persistence_r")
++        if not 0 < alpha < 1:
++            raise ValueError("alpha must be strictly between zero and one")
+         # Apply persistence rule if r > 1 (enhanced mode only)
+         if persistence_r > 1 and self.mode == "enhanced":
+             results_df = self._apply_persistence_rule(results_df.copy(), alpha, persistence_r)
+@@ -470,7 +465,7 @@
+                 results_df[results_df.pvalue <= alpha]
+                 .sort_values(by="pvalue")
+                 .reset_index(drop=True)
+-                .loc[:max_pvalues_for_grouping, :]
++                .head(max_pvalues_for_grouping)
+                 .sort_values(by="id")
+                 .reset_index(drop=True)
+             )
+@@ -478,7 +473,8 @@
+             change_points = results_df[results_df.pvalue <= alpha]
+ 
+         if not change_points.empty:
+-            change_points["group"] = None
++            results_df = results_df.copy().reset_index(drop=True)
++            results_df["group"] = np.nan
+             values = change_points.id.values
+ 
+             if not shift_group:
+@@ -500,32 +496,15 @@
+                 ids = results_df[results_df.id.isin(groups[key])].index
+                 results_df.loc[ids, "group"] = key
+ 
+-            if based_on == "pvalue":
+-                cp_values = results_df.groupby(by="group")["pvalue"].min().reset_index().values
+-                cp_id = []
+-                for item in cp_values:
+-                    group_name, pmin = item
+-                    cp_id.append(
+-                        int(np.round(
+-                            np.median(results_df[(results_df.group == group_name) & (results_df.pvalue == pmin)].index)
+-                        ))
+-                    )
+-            elif based_on == "statistic":
+-                cp_values = results_df.groupby(by="group")["statistic"].max().reset_index().values
+-                cp_id = []
+-                for item in cp_values:
+-                    group_name, stat_max = item
+-                    cp_id.append(
+-                        int(np.round(
+-                            np.median(
+-                                results_df[(results_df.group == group_name) & (results_df.statistic == stat_max)].index
+-                            )
+-                        ))
+-                    )
+-
+-            else:
+-                raise ValueError("Parameter 'based_on' should be 'statistic' or 'pvalue'.")
+-
++            if based_on not in ("statistic", "pvalue"):
++                raise ValueError("Parameter based_on must be statistic or pvalue")
++            cp_id = []
++            for _, group in results_df.groupby("group"):
++                score = group[based_on]
++                best = score.min() if based_on == "pvalue" else score.max()
++                ties = group.index[score == best]
++                # Always select a genuinely optimal retained position.
++                cp_id.append(ties[(len(ties)-1)//2])
+             cp = results_df.loc[cp_id]
+ 
+             if max_no_changes:
+@@ -551,7 +530,7 @@
+         Apply persistence rule: only keep detections that have r consecutive rejections.
+ 
+         A detection at position j is kept only if there exist r consecutive positions
+-        (including j) where pvalue < alpha.
++        (including j) where pvalue <= alpha.
+ 
+         Args:
+             results_df: DataFrame with test results.
+@@ -562,10 +541,10 @@
+             Filtered DataFrame with only persistent detections.
+         """
+         if len(results_df) < persistence_r:
+-            return results_df
++            return results_df.iloc[:0].copy()
+ 
+         # Create binary rejection indicator
+-        rejections = (results_df["pvalue"] < alpha).values
++        rejections = (results_df["pvalue"] <= alpha).values
+ 
+         # Find runs of consecutive rejections of length >= r
+         persistent_mask = np.zeros(len(rejections), dtype=bool)
+@@ -592,163 +571,100 @@
+ 
+ 
+ class OnlineChangeDetector(ChangeDetector):
++    """Causal local block permutation tests with an r-consecutive-hit alarm.
++
++    A result at boundary j requires rows through j+m-1 inclusive. The default
++    first boundary 2*m matches the previous scan grid; pass first_boundary=m
++    to start as early as possible. No calibration prefix is used. A fresh
++    cycle starts after the last row consumed by the previous alarm.
+     """
+-    Online sequential change detector with adaptive threshold recalibration
+-    (mode='enhanced_faster').
+-
+-    Phase 0  – Calibrate θ from the first 2·window_size stable observations.
+-    Phase 1  – Scan sequentially; if T > θ for persistence_r consecutive
+-               windows → CP detected.
+-    Phase 2  – Locate CP:
+-                 fast     = argmax T among the (up to) last 3 hit positions.
+-                 accurate = dense scan in [first_hit−m, first_hit+m].
+-    After CP – Collect 2·window_size new observations, re-estimate θ, repeat.
+-
+-    Note: calibration with exactly 2·m points yields one (w1, w2) pair;
+-    passing a larger stable prefix improves the threshold estimate.
+-    """
+-
+-    def __init__(
+-        self,
+-        test_name: str = "KSTest",
+-        bn: int = 200,
+-        custom_test: Callable | None = None,
+-    ) -> None:
+-        super().__init__(
+-            test_name=test_name,
+-            bn=bn,
+-            mode="enhanced_faster",
+-            custom_test=custom_test,
+-        )
+-        self.threshold: float | None = None
+-        self.detected_change_points: list[int] = []
+-
+-    # ==================== CALIBRATION ====================
+-
+-    def _estimate_threshold(
+-        self,
+-        data: np.ndarray,
+-        window_size: int,
+-        alpha: float,
+-        shift: int = 1,
+-        **kwargs,
+-    ) -> float:
+-        """(1-α) quantile of H₀ statistic from consecutive non-overlapping window pairs."""
+-        statistics = []
+-        for i in range(0, len(data) - 2 * window_size + 1, shift):
+-            w1 = data[i : i + window_size]
+-            w2 = data[i + window_size : i + 2 * window_size]
+-            statistics.append(self._compute_test(w1, w2, **kwargs)[1])
+-        if not statistics:
+-            raise ValueError(
+-                f"Calibration segment too short: need >= {2 * window_size} rows, "
+-                f"got {len(data)}."
+-            )
+-        return float(np.quantile(statistics, 1.0 - alpha))
+-
+-    # ==================== CP LOCATION ====================
+-
+-    def _locate_cp(
+-        self,
+-        fast_or_accurate: str,
+-        first_hit_pos: int,
+-        hit_records: dict,
+-        data: np.ndarray,
+-        window_size: int,
+-        **kwargs,
+-    ) -> int:
+-        """
+-        fast:     argmax T among the (up to) last 3 hit positions.
+-        accurate: dense scan in [first_hit−m, first_hit+m], return argmax T.
+-        """
+-        if fast_or_accurate == "fast":
+-            candidates = sorted(hit_records.items())[-3:]
+-            return int(max(candidates, key=lambda x: x[1])[0])
+-
+-        seg_start = max(0, first_hit_pos - window_size)
+-        seg_end = min(len(data), first_hit_pos + window_size)
+-        best_stat, best_pos = -np.inf, first_hit_pos
+-        for i in range(seg_start, seg_end - 2 * window_size + 1):
+-            stat = self._compute_test(
+-                data[i : i + window_size],
+-                data[i + window_size : i + 2 * window_size],
+-                **kwargs,
+-            )[1]
+-            if stat > best_stat:
+-                best_stat, best_pos = stat, i + window_size
+-        return int(best_pos)
+-
+-    # ==================== MAIN LOOP ====================
+-
+-    def fit(  # type: ignore[override]
+-        self,
+-        df,
+-        window_size: int,
+-        shift: int = 10,
+-        alpha: float = 0.05,
+-        persistence_r: int = 3,
+-        fast_or_accurate: str = "fast",
+-        **kwargs,
+-    ) -> list[int]:
+-        """
+-        Online CP detection: calibrate → scan → locate → recalibrate → repeat.
+-        Returns list of detected CP positions (indices into the original series).
+-        """
+-        data = df.values if isinstance(df, pd.DataFrame) else np.asarray(df)
+-        n, calib_size = len(data), 2 * window_size
+-        self.window_size = window_size
+-
+-        if n < calib_size + window_size:
+-            raise ValueError(
+-                f"Data too short: need >= {calib_size + window_size} rows."
+-            )
+-
+-        # Phase 0: initial calibration on first 2m stable points
+-        theta = self._estimate_threshold(
+-            data[:calib_size], window_size, alpha, shift, **kwargs
+-        )
+-
+-        change_points: list[int] = []
+-        hits, first_hit_pos = 0, None
+-        hit_records: dict[int, float] = {}
+-        ind = calib_size  # w1=[ind-m, ind), w2=[ind, ind+m), position=ind
+-
+-        while ind + window_size <= n:
+-            stat = self._compute_test(
+-                data[ind - window_size : ind],
+-                data[ind : ind + window_size],
+-                **kwargs,
+-            )[1]
+-
+-            if stat > theta:
+-                if first_hit_pos is None:
+-                    first_hit_pos = ind
+-                hits += 1
+-                hit_records[ind] = stat
+-
+-                if hits >= persistence_r:
+-                    cp = self._locate_cp(
+-                        fast_or_accurate, first_hit_pos, hit_records,
+-                        data, window_size, **kwargs,
+-                    )
+-                    change_points.append(cp)
+-
+-                    recalib_end = cp + calib_size
+-                    hits, first_hit_pos, hit_records = 0, None, {}
+-
+-                    if recalib_end + window_size > n:
+-                        break
+-
+-                    # Recalibrate on 2m observations right after the detected CP
+-                    theta = self._estimate_threshold(
+-                        data[cp : recalib_end], window_size, alpha, shift, **kwargs
+-                    )
+-                    ind = recalib_end
+-                    continue
+-            else:
+-                hits, first_hit_pos, hit_records = 0, None, {}
+-
+-            ind += shift
+-
+-        self.detected_change_points = change_points
+-        return change_points
++    def __init__(self, test_name: str = "KSTest", bn: int = 200,
++                 custom_test: Callable | None = None) -> None:
++        super().__init__(test_name=test_name, bn=bn, mode="enhanced_faster",
++                         custom_test=custom_test)
++        self.threshold = None  # No global raw-statistic cutoff.
++        self._reset()
++
++    def _reset(self):
++        self.detected_change_points = []
++        self.alarm_indices = []
++        self.alarms_ = []
++        self.scan_results_ = []
++        self.refinement_positions_ = []
++
++    def fit(self, df, window_size: int, shift: int = 10, alpha: float = 0.05,
++            persistence_r: int = 3, fast_or_accurate: str = "fast", *,
++            block_size: int = 1, block_gap: int = 0,
++            permutation_mode: str = "auto", n_permutations: int | None = None,
++            rng=None, first_boundary: int | None = None, store_trace=True, **kwargs) -> list[int]:
++        """Return estimated change points; alarm_indices records decision times.
++
++        block_size=1 permutes observation vectors. For serial dependence choose
++        an explicit temporal block length and validate the calibration. Each
++        window is split into slots with block_size retained rows followed by
++        block_gap unused rows. Local alpha does not control repeated testing.
++        Pass an integer rng for reproducible random allocations. The accurate
++        search is restricted to samples already observed at the alarm.
++        """
++        from .block_permutation import BlockPermutation, positive_int
++        self._reset()
++        x = np.asarray(df)
++        if x.ndim == 1:
++            x = x[:,None]
++        if x.ndim != 2 or not x.shape[1]:
++            raise ValueError("df must be an observation matrix")
++        m = self.window_size = positive_int(window_size, "window_size")
++        step = positive_int(shift, "shift")
++        r = positive_int(persistence_r, "persistence_r")
++        if not 0 < alpha < 1:
++            raise ValueError("alpha must be strictly between zero and one")
++        if fast_or_accurate not in ("fast","accurate"):
++            raise ValueError("fast_or_accurate must be fast or accurate")
++        j = 2*m if first_boundary is None else positive_int(first_boundary, "first_boundary")
++        if j < m or j+m > len(x):
++            raise ValueError("The first boundary must allow two complete windows")
++        test = BlockPermutation(self, m, block_size, block_gap,
++                                permutation_mode=permutation_mode,
++                                n_permutations=n_permutations, rng=rng, **kwargs)
++        self.alpha_ = float(alpha)
++        _, count, exact = test._plan(x.shape[1])
++        if alpha < 1.0 / (count if exact else test.draws+1):
++            import warnings
++            warnings.warn("The minimum attainable p-value exceeds alpha. "
++                          "Increase the number of blocks or Monte Carlo draws.",
++                          UserWarning, stacklevel=2)
++        cycle_start = 0
++        hits = []
++        while j+m <= len(x):
++            result = test.test(x[j-m:j],x[j:j+m])
++            last = j+m-1
++            hit = result.pvalue <= alpha
++            if store_trace:
++                self.scan_results_.append(dict(boundary=j, last=last,
++                    statistic=result.statistic, pvalue=result.pvalue, hit=hit,
++                    allocations=result.allocations, exact=result.exact))
++            if hit:
++                hits.append((j,result.statistic))
++            else:
++                hits.clear()
++            if len(hits) < r:
++                j += step
++                continue
++            first = hits[0][0]
++            if fast_or_accurate == "fast":
++                cp = max(hits[-3:], key=lambda h: h[1])[0]
++            else:
++                # A candidate c needs [c-m, c+m). Never look beyond last.
++                lo = max(cycle_start + m, first - m)
++                hi = min(j, first + m)
++                positions = range(lo, hi+1)
++                self.refinement_positions_.append(list(positions))
++                cp = max(positions, key=lambda c: test.observed(x[c-m:c],x[c:c+m]))
++            self.detected_change_points.append(cp)
++            self.alarm_indices.append(last)
++            self.alarms_.append(dict(location=cp, alarm_index=last,
++                hit_positions=[pos for pos,_ in hits]))
++            cycle_start = last + 1
++            j = cycle_start + m
++            hits.clear()
++        return self.detected_change_points.copy()
+diff --git a/MIDAST/src/_ks_permutation.py b/MIDAST/src/_ks_permutation.py
+new file mode 100644
+--- /dev/null
++++ b/MIDAST/src/_ks_permutation.py
+@@ -0,0 +1,61 @@
++"""Batch evaluation of the two-dimensional KS statistic in utils.ndtest."""
++
++import numpy as np
++
++
++def ks2d_scores(pooled: np.ndarray, masks: np.ndarray) -> np.ndarray:
++    """Return one avgmaxdist score per balanced partition of the pooled points.
++
++    The rows of `pooled` are 2m points in two dimensions. Each boolean row
++    of `masks` selects m points for the first sample and its complement for
++    the second. The order of the points within either sample is irrelevant.
++    """
++    pooled = np.asarray(pooled)
++    masks = np.asarray(masks)
++    if pooled.ndim != 2 or pooled.shape[1] != 2 or not len(pooled) or len(pooled) % 2:
++        raise ValueError("pooled must have shape (2m, 2) with m positive")
++    n = len(pooled)
++    m = n // 2
++    if masks.ndim != 2 or masks.shape[1] != n or masks.dtype != np.bool_:
++        raise ValueError("masks must be a boolean array of shape (n_partitions, 2m)")
++    if np.any(masks.sum(axis=1) != m):
++        raise ValueError("each mask must select exactly half of the pooled points")
++
++    x, y = pooled.T
++    # Counts of ones are exact in float32 through 2**24. Use float64 for
++    # all proportions to preserve the original statistic's rounding.
++    count_dtype = np.float32 if n <= 2**24 else np.float64
++    weights = masks.astype(count_dtype)
++    first = np.zeros(len(masks))
++    second = np.zeros(len(masks))
++    # Limit temporary storage for quadrant indicators and partition counts.
++    block_size = max(1, 1_000_000 // (n + len(masks)))
++    for start in range(0, n, block_size):
++        anchors = slice(start, start + block_size)
++        # As in quadct, points tied on an axis belong to its <= side.
++        left = x[:, None] <= x[anchors]
++        below = y[:, None] <= y[anchors]
++        quadrants = np.stack((left & below, left & ~below, ~left & below)).astype(count_dtype)
++        # Sum over points for every partition and anchor without dispatching
++        # small matrix products to a multithreaded BLAS on every window.
++        counts = np.einsum("pi,qia->qpa", weights, quadrants).astype(float, copy=False)
++        a1, b1, c1 = counts / m
++        a2, b2, c2 = (quadrants.sum(axis=1, keepdims=True) - counts) / m
++        # Keep quadct's arithmetic order so floating-point ties agree as well.
++        d1 = 1 - a1 - b1 - c1
++        d2 = 1 - a2 - b2 - c2
++
++        # maxdist takes the anchor's own group first and reassigns just
++        # the anchor, even when several points share its coordinates.
++        selected = masks[:, anchors]
++        sign = np.where(selected, 1.0, -1.0)
++        low = high = sign * (a1 - a2) - 1 / m
++        for delta in (b1 - b2, c1 - c2, d1 - d2):
++            oriented = sign * delta
++            low = np.minimum(low, oriented)
++            high = np.maximum(high, oriented)
++        scores = np.maximum(-low, high + 1 / m)
++        first = np.maximum(first, np.where(selected, scores, 0).max(axis=1))
++        second = np.maximum(second, np.where(selected, 0, scores).max(axis=1))
++
++    return (first + second) / 2
+diff --git a/MIDAST/src/_topology_score.py b/MIDAST/src/_topology_score.py
+new file mode 100644
+--- /dev/null
++++ b/MIDAST/src/_topology_score.py
+@@ -0,0 +1,51 @@
++"""Observed TopoTest distances for the outer permutation test."""
++import numpy as np
++from topotest.betti_curve import compute_betti_curve
++from topotest.ecc import compute_ecc
++
++
++def topology_score(left, right, *, curve_type="ecc", norm="sup",
++                   n_interpolation_points=2000, max_homology_dim=1,
++                   loops=None, rng=None, verbose=False):
++    """Match TopoTestTwosample.observed_distance without inner permutations.
++
++    Rebuild the grid for each allocation. The grid endpoint depends on both
++    samples, so freezing the original endpoint would treat the observed
++    allocation differently from the others. Each cloud is processed once.
++    The resampling options are accepted for compatibility and have no effect.
++    """
++    if curve_type not in ("ecc", "betti", "betti_fast"):
++        raise ValueError(f"Unknown curve_type: {curve_type}")
++    if norm not in ("sup", "l1", "l2"):
++        raise ValueError(f"Unknown norm: {norm}")
++    if n_interpolation_points < 2:
++        raise ValueError("n_interpolation_points must be at least 2")
++    if max_homology_dim < 0:
++        raise ValueError("max_homology_dim must be nonnegative")
++
++    def curves(points):
++        if curve_type == "ecc":
++            ecc = compute_ecc(np.asarray(points))
++            return ecc[:, 0], [ecc[:, 1]]
++        kind = "alpha_fast" if curve_type == "betti_fast" else "alpha"
++        return compute_betti_curve(np.asarray(points), max_homology_dim, kind)
++
++    fx, cx = curves(left)
++    fy, cy = curves(right)
++    endpoint = max(fx[-1], fy[-1])
++    grid = np.linspace(0, endpoint, n_interpolation_points)
++    # Right-continuous step functions, equivalent to interp1d(kind="previous").
++    ix = np.searchsorted(fx, grid, side="right") - 1
++    iy = np.searchsorted(fy, grid, side="right") - 1
++    total = 0.0
++    for a, b in zip(cx, cy):
++        diff = a[ix] - b[iy]
++        if curve_type == "ecc":
++            # The bundled TopoTest appends (endpoint, 0) to both ECCs.
++            diff[grid == endpoint] = 0.0
++        if norm == "sup":
++            total += float(np.max(np.abs(diff)))
++        else:
++            integrate = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
++            total += float(integrate(np.abs(diff) if norm == "l1" else diff**2, x=grid))
++    return total
+diff --git a/MIDAST/src/block_permutation.py b/MIDAST/src/block_permutation.py
+new file mode 100644
+--- /dev/null
++++ b/MIDAST/src/block_permutation.py
+@@ -0,0 +1,122 @@
++"""Upper-tail permutation inference for a single pair of MIDAST windows."""
++from dataclasses import dataclass
++from itertools import combinations
++from math import comb
++from numbers import Integral
++
++import numpy as np
++from ._ks_permutation import ks2d_scores
++from ._topology_score import topology_score
++
++
++@dataclass(frozen=True)
++class LocalResult:
++    pvalue: float
++    statistic: float
++    allocations: int
++    exact: bool
++
++
++def positive_int(value, name):
++    if isinstance(value, bool) or not isinstance(value, Integral) or value < 1:
++        raise ValueError(f"{name} must be a positive integer")
++    return int(value)
++
++
++class BlockPermutation:
++    """Permutation of whole temporal blocks between two equally sized groups.
++
++    For exact inference use every balanced allocation. Complementary allocations
++    are identical for the two symmetric built-in scores, so evaluate just one
++    representative. For random inference add the observed allocation explicitly.
++    A valid exact test requires exchangeable blocks under H0 and a fixed score
++    invariant to the order of whole blocks within each group. This condition
++    also applies to custom tests and to their preprocessing steps.
++    """
++    def __init__(self, detector, m, block_size, block_gap=0, *,
++                 permutation_mode="auto", n_permutations=None, rng=None, **options):
++        self.m = positive_int(m, "window_size")
++        self.b = positive_int(block_size, "block_size")
++        if not isinstance(block_gap, Integral) or block_gap < 0:
++            raise ValueError("block_gap must be a nonnegative integer")
++        self.gap = int(block_gap)
++        self.stride = self.b + self.gap
++        self.k, remainder = divmod(self.m, self.stride)
++        if remainder or self.k < 2:
++            raise ValueError("window_size must contain at least two complete slots "
++                             "of length block_size + block_gap, with no remainder")
++        if permutation_mode not in ("auto", "exact", "monte_carlo"):
++            raise ValueError("permutation_mode must be auto, exact, or monte_carlo")
++        self.detector = detector
++        self.mode = permutation_mode
++        self.rng = np.random.default_rng(rng)
++        loops = options.pop("loops", None)
++        if n_permutations is None:
++            n_permutations = loops if loops is not None else detector.boot_num
++        self.draws = positive_int(n_permutations, "n_permutations")
++        self.options = options
++        self.fixed = {}
++
++    def _plan(self, dimension):
++        sym = (self.detector.test_name == "TopologyTest" or
++               (self.detector.test_name == "KSTest" and dimension == 2))
++        n = comb(2*self.k, self.k) // (2 if sym else 1)
++        exact = self.mode == "exact" or (self.mode == "auto" and n <= 512)
++        if exact and n > 100_000:
++            raise ValueError("Too many exact allocations. Use permutation_mode='monte_carlo'.")
++        return sym, n, exact
++
++    def _masks(self, dimension):
++        k = self.k
++        symmetric, total, exact = self._plan(dimension)
++        if exact:
++            if symmetric not in self.fixed:
++                rows = np.zeros((total, 2*k), dtype=bool)
++                if symmetric:
++                    rows[:,0] = True
++                a = int(symmetric)
++                for j, chosen in enumerate(combinations(range(a, 2*k), k-a)):
++                    rows[j,list(chosen)] = True
++                self.fixed[symmetric] = rows
++            return self.fixed[symmetric], True
++        rows = np.zeros((self.draws+1, 2*k), dtype=bool)
++        rows[:,:k] = True
++        # Row zero is always the observed split. Random splits may repeat.
++        self.rng.permuted(rows[1:], axis=1, out=rows[1:])
++        return rows, False
++
++    def pool(self, left, right):
++        x, y = np.asarray(left), np.asarray(right)
++        if x.ndim != 2 or x.shape != y.shape or len(x) != self.m:
++            raise ValueError("Expected two windows of shape (window_size, dimension)")
++        slots = np.concatenate((x,y)).reshape(2*self.k, self.stride, x.shape[1])
++        kept = slots[:,:self.b,:].reshape(-1,x.shape[1])
++        if not np.isfinite(kept).all():
++            raise ValueError('All retained observations must be finite')
++        return kept
++
++    def _stat(self, left, right):
++        if self.detector.test_name == "TopologyTest":
++            return topology_score(left, right, **self.options)
++        return float(self.detector._compute_test(left, right, **self.options)[1])
++
++    def observed(self, left, right):
++        z = self.pool(left, right)
++        mid = len(z)//2
++        return self._stat(z[:mid],z[mid:])
++
++    def test(self, left, right):
++        z = self.pool(left, right)
++        blocks, exact = self._masks(z.shape[1])
++        # Each row of masks assigns all vectors from one block together.
++        masks = np.repeat(blocks, self.b, axis=1)
++        if self.detector.test_name == "KSTest" and z.shape[1] == 2:
++            scores = ks2d_scores(z, masks)
++        else:
++            scores = np.array([self._stat(z[g], z[~g]) for g in masks])
++        if not np.isfinite(scores).all():
++            raise ValueError("Permutation statistic must be finite")
++        obs = float(scores[0])
++        # Count ties as extreme. Avoid losing ties to floating-point rounding.
++        extreme = (scores >= obs) | np.isclose(scores, obs, rtol=1e-12, atol=0.0)
++        return LocalResult(float(np.mean(extreme)), obs, len(scores), exact)
+diff --git a/tests/test_online.py b/tests/test_online.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_online.py
+@@ -0,0 +1,111 @@
++"""Integration tests for the local test, persistence, and detection clock."""
++import unittest
++
++import numpy as np
++
++from src.multivariate_statistical_test_method import ChangeDetector, OnlineChangeDetector
++
++
++def distance(left, right):
++    # The deliberately uninformative p-value must be replaced by local inference.
++    return 1.0, abs(left.mean() - right.mean())
++
++
++def online():
++    return OnlineChangeDetector("custom", custom_test=distance)
++
++
++class TestOnline(unittest.TestCase):
++    def test_alpha_changes_decision_for_the_same_local_partition(self):
++        # Five blocks per group. Four zero blocks are concentrated in one
++        # group. The two tails together contain 2*6 of 252 assignments.
++        x = np.repeat([0]*4 + [1]*6, 2)
++        d = online()
++        opts = dict(window_size=10, first_boundary=10, block_size=2,
++                    persistence_r=1, permutation_mode="exact")
++        self.assertEqual(d.fit(x, alpha=0.05, **opts), [10])
++        self.assertEqual(d.alarm_indices, [19])
++        self.assertAlmostEqual(d.scan_results_[0]["pvalue"], 12/252)
++        self.assertEqual(d.fit(x, alpha=0.02, **opts), [])
++        self.assertEqual(d.alarms_, [])
++        self.assertEqual(d.alarm_indices, [])
++        self.assertEqual(len(d.scan_results_), 1)
++
++    def test_dense_localisation_uses_only_available_data(self):
++        # The true boundary 13 lies strictly between the two grid hits.
++        x = np.r_[np.zeros(13), np.ones(7)]
++        opts = dict(window_size=6, shift=2, alpha=0.05, persistence_r=2,
++                    permutation_mode="exact")
++        d = online()
++        self.assertEqual(d.fit(x, **opts), [12])
++        self.assertEqual(d.alarm_indices, [19])
++        self.assertEqual(d.alarms_[0]["hit_positions"], [12, 14])
++        self.assertEqual(d.fit(x[:-1], fast_or_accurate="accurate", **opts), [])
++        # With one more observation all needed windows are now complete.
++        # Appending a future suffix may not change this first decision.
++        for data in (x, np.r_[x, [99.0]*6]):
++            self.assertEqual(d.fit(data, fast_or_accurate="accurate", **opts), [13])
++            self.assertEqual(d.alarm_indices, [19])
++            self.assertEqual(d.refinement_positions_, [list(range(6, 15))])
++            self.assertEqual([s["last"] for s in d.scan_results_], [17, 19])
++
++    def test_restart_requires_two_fresh_windows(self):
++        x = np.repeat([0, 1, 1, 0], 5)
++        d = online()
++        opts = dict(window_size=5, first_boundary=5, shift=1, persistence_r=1,
++                    fast_or_accurate="accurate")
++        self.assertEqual(d.fit(x[:-1], **opts), [5])
++        self.assertEqual(d.fit(x, **opts), [5, 15])
++        self.assertEqual(d.alarm_indices, [9, 19])
++        self.assertEqual([s["boundary"] for s in d.scan_results_], [5, 15])
++        self.assertEqual(d.refinement_positions_, [[5], [15]])
++
++    def test_miss_breaks_the_run(self):
++        # Four disjoint pairs, with a non-significant second pair.
++        x = np.repeat([0, 1, 1, 1, 1, 0, 0, 1], 4)
++        d = online()
++        d.fit(x, window_size=4, first_boundary=4, shift=8, persistence_r=2)
++        self.assertEqual([r["hit"] for r in d.scan_results_], [True, False, True, True])
++        self.assertEqual(d.alarm_indices, [31])
++        self.assertEqual(d.alarms_[0]["hit_positions"], [20, 28])
++
++    def test_invalid_parameters(self):
++        for bad in (dict(shift=0), dict(persistence_r=0), dict(first_boundary=4),
++                    dict(first_boundary=16), dict(fast_or_accurate="unknown"),
++                    dict(alpha=0), dict(alpha=1), dict(alpha=np.nan),
++                    dict(block_size=5), dict(block_size=2)):
++            with self.subTest(bad=bad), self.assertRaises(ValueError):
++                online().fit(np.arange(20), window_size=5, **bad)
++
++
++class TestOfflineLocal(unittest.TestCase):
++    def test_sparse_pair_and_gap_with_exact_cutoff(self):
++        # Only one full pair fits. Contrast selected rows with the skipped ones.
++        x = np.full(20, 1000.0)
++        x[0:9:2] = 0
++        x[11:20:2] = 1
++        d = ChangeDetector("custom", mode="enhanced", custom_test=distance)
++        table = d.fit(x, window_size=5, intra_window_step=2, gap=2,
++                      block_size=1, permutation_mode="exact")
++        self.assertEqual(len(table), 1)
++        row = table.iloc[0]
++        self.assertEqual((row.id, row.window1_start, row.window2_end), (9, 0, 20))
++        self.assertEqual(row.statistic, 1)
++        self.assertAlmostEqual(row.pvalue, 2/252)
++        self.assertIsNone(d.analyze_results(table, persistence_r=2, alpha=0.05))
++
++    def test_online_and_offline_local_pvalues_agree(self):
++        data = np.arange(32)
++        opts = dict(window_size=8, block_size=2, permutation_mode="exact", shift=4)
++        d = ChangeDetector("custom", mode="enhanced", custom_test=distance)
++        table = d.fit(data, **opts)
++        other = online()
++        other.fit(data, first_boundary=8, persistence_r=6, **opts)
++        self.assertEqual(table.id.tolist(), [8, 12, 16, 20, 24])
++        np.testing.assert_array_equal(table.pvalue, [r["pvalue"] for r in other.scan_results_])
++        # Comparison is inclusive in both the significance and persistence filters.
++        self.assertEqual(len(d._apply_persistence_rule(table, table.pvalue.iloc[0], 5)), 5)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_permutation.py b/tests/test_permutation.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_permutation.py
+@@ -0,0 +1,132 @@
++"""Regression tests for local block permutation scores and upper-tail p-values."""
++
++import unittest
++from itertools import combinations
++
++import numpy as np
++
++from src._ks_permutation import ks2d_scores
++from src.block_permutation import BlockPermutation
++from src.multivariate_statistical_test_method import ChangeDetector
++from topotest import TopoTestTwosample
++from utils.ndtest import avgmaxdist
++
++
++def custom(score):
++    # The outer test must use the statistic even if the original p-value is zero.
++    return ChangeDetector("custom", custom_test=lambda x, y: (0.0, score(x, y)))
++
++
++class BlockPermutationTests(unittest.TestCase):
++    def test_exact_signed_and_tied_upper_tails(self):
++        x, y = np.array([[3], [4]]), np.array([[1], [2]])
++        # All six directed differences of sums are 4, -2, 0, 0, 2, -4.
++        for transform, count in ((float, 1), (abs, 2), (lambda value: 4, 6)):
++            with self.subTest(extreme=count):
++                detector = custom(lambda a, b: transform(a.sum() - b.sum()))
++                result = BlockPermutation(detector, m=2, block_size=1).test(x, y)
++                self.assertTrue(result.exact)
++                self.assertEqual(result.allocations, 6)
++                self.assertEqual(result.statistic, 4)
++                self.assertEqual(result.pvalue, count / 6)
++
++    def test_monte_carlo_includes_observed_and_reproduces_draws(self):
++        x, y = np.arange(4, 8)[:, None], np.arange(4)[:, None]
++
++        def run(seed):
++            draws = []
++
++            def score(a, b):
++                draws.append(tuple(a[:, 0]))
++                return a.sum() - b.sum()
++
++            test = BlockPermutation(custom(score), 4, 1, permutation_mode="monte_carlo",
++                                    n_permutations=31, rng=seed)
++            return test.test(x, y), draws
++
++        result, draws = run(47)
++        self.assertEqual((result, draws), run(47))
++        self.assertNotEqual(draws, run(28)[1])
++        self.assertFalse(result.exact)
++        self.assertEqual(result.allocations, 32)
++        self.assertEqual(len(draws), 32)
++        self.assertEqual(draws[0], (4, 5, 6, 7))
++        # Only the observed set attains this maximum, including any repeats.
++        repeats = sum(set(row) == {4, 5, 6, 7} for row in draws[1:])
++        self.assertEqual(result.pvalue, (1 + repeats) / 32)
++
++    def test_whole_blocks_keep_rows_and_features_and_skip_gaps(self):
++        index = np.arange(12)
++        data = np.column_stack((index, index + 100))
++        expected = {(0, 1), (3, 4), (6, 7), (9, 10)}
++        seen = []
++
++        def score(a, b):
++            groups = []
++            for sample in (a, b):
++                self.assertEqual(sample.shape, (4, 2))
++                np.testing.assert_array_equal(sample[:, 1], sample[:, 0] + 100)
++                groups.append(frozenset(map(tuple, sample[:, 0].reshape(2, 2))))
++            self.assertEqual(groups[0] | groups[1], expected)
++            seen.append(groups[0])
++            return a[:, 0].sum()
++
++        test = BlockPermutation(custom(score), m=6, block_size=2, block_gap=1)
++        result = test.test(data[:6], data[6:])
++        self.assertEqual(result.statistic, 0 + 1 + 3 + 4)
++        self.assertCountEqual(seen, [frozenset(pair) for pair in combinations(expected, 2)])
++        self.assertEqual(test.observed(data[:6], data[6:]), result.statistic)
++
++    def test_rejects_invalid_slots_and_nonfinite_scores(self):
++        detector = custom(lambda a, b: np.nan)
++        for m, size, gap in ((4, 0, 0), (4, 2, -1), (5, 2, 0), (6, 2, 2), (4, 3, 1)):
++            with self.subTest(m=m, size=size, gap=gap), self.assertRaises(ValueError):
++                BlockPermutation(detector, m, size, gap)
++        x = np.arange(4)[:, None]
++        with self.assertRaises(ValueError):
++            BlockPermutation(detector, 4, 2).test(x, x)
++
++
++class BuiltinScoreTests(unittest.TestCase):
++    def test_batched_ks_matches_ndtest_including_axis_ties_and_duplicates(self):
++        rng = np.random.default_rng(2026)
++        masks = np.array([[i in group for i in range(6)] for group in combinations(range(6), 3)])
++        # Enumerate all 20 ways to split six two-row blocks, including complements.
++        masks = np.repeat(masks, 2, axis=1)
++        for points in (rng.normal(size=(12, 2)), rng.integers(0, 3, size=(12, 2)), np.zeros((12, 2))):
++            with self.subTest(distinct=len(np.unique(points, axis=0))):
++                scores = np.array([avgmaxdist(*points[g].T, *points[~g].T) for g in masks])
++                np.testing.assert_array_equal(ks2d_scores(points, masks), scores)
++                order = rng.permutation(len(points))
++                np.testing.assert_array_equal(ks2d_scores(points[order], masks[:, order]), scores)
++                test = BlockPermutation(ChangeDetector("KSTest"), m=6, block_size=2)
++                result = test.test(points[:6], points[6:])
++                self.assertTrue(result.exact)
++                self.assertEqual(result.allocations, 10)
++                self.assertEqual(result.statistic, scores[0])
++                # With six observations per group, all scores are multiples of 1/12.
++                ranks = np.rint(scores * 12)
++                self.assertEqual(result.pvalue, np.mean(ranks >= ranks[0]))
++
++    def test_topology_rebuilds_grid_for_each_allocation(self):
++        # A frozen observed grid changes the upper-tail count for all three curves.
++        rng = np.random.default_rng(1)
++        points = rng.normal(size=(16, 2))
++        for curve in ("ecc", "betti", "betti_fast"):
++            with self.subTest(curve=curve):
++                options = dict(curve_type=curve, n_interpolation_points=13)
++                scores = []
++                for chosen in combinations(range(4), 2):
++                    mask = np.repeat(np.isin(np.arange(4), chosen), 4)
++                    reference = TopoTestTwosample(points[mask], points[~mask], loops=1, rng=rng, **options)
++                    scores.append(reference.observed_distance)
++                test = BlockPermutation(ChangeDetector("TopologyTest"), m=8, block_size=4, **options)
++                result = test.test(points[:8], points[8:])
++                self.assertTrue(result.exact)
++                self.assertEqual(result.allocations, 3)
++                self.assertEqual(result.statistic, scores[0])
++                self.assertEqual(result.pvalue, sum(s >= scores[0] for s in scores) / 6)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_reference.py b/tests/test_reference.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_reference.py
+@@ -0,0 +1,22 @@
++import unittest
++import numpy as np
++from src.multivariate_statistical_test_method import ChangeDetector
++from src.block_permutation import BlockPermutation
++
++class ReferenceTests(unittest.TestCase):
++    def test_reference_pairs_have_the_requested_geometry(self):
++        seen=[]
++        def score(a,b):
++            seen.append((a[:,0].tolist(),b[:,0].tolist()))
++            return 1.,abs(a.mean()-b.mean())
++        d=ChangeDetector('custom',mode='enhanced',custom_test=score)
++        d.calibrate(np.arange(16),2,gap=2,intra_window_step=2)
++        self.assertEqual(seen,[([0,2],[5,7]),([8,10],[13,15])])
++        with self.assertRaises(ValueError):
++            d.fit(np.arange(16),2,gap=0,use_empirical_pvalue=True)
++    def test_nonfinite_input(self):
++        test=BlockPermutation(ChangeDetector("KSTest"),5,1)
++        x=np.ones((5,2))
++        x[0,0]=np.nan
++        with self.assertRaises(ValueError):
++            test.test(x,x)

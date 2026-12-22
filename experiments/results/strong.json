@@ -1,0 +1,8770 @@
+{
+  "settings": {
+    "window_size": 100,
+    "shift": 20,
+    "alpha": 0.05,
+    "persistence_r": 5,
+    "block_size": 20,
+    "permutation_mode": "exact",
+    "boundaries": [
+      200,
+      220,
+      240,
+      260,
+      280
+    ],
+    "change": 240,
+    "length": 380,
+    "first_seed": 20261221,
+    "original_loops": 1,
+    "design": "Same independent Gaussian draws across versions and scenarios within a replicate. Hits at boundary 240 use two pure samples. The other four scans contain mixed samples when correlation changes. Only one alarm is possible at row 379."
+  },
+  "summary": [
+    {
+      "version": "original",
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "n": 100,
+      "first": 81,
+      "middle": 100,
+      "alarm": 78
+    },
+    {
+      "version": "original",
+      "method": "KSTest",
+      "rho": 0.9,
+      "n": 100,
+      "first": 88,
+      "middle": 98,
+      "alarm": 74
+    },
+    {
+      "version": "revised",
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "n": 100,
+      "first": 16,
+      "middle": 87,
+      "alarm": 0
+    },
+    {
+      "version": "revised",
+      "method": "KSTest",
+      "rho": 0.9,
+      "n": 100,
+      "first": 28,
+      "middle": 75,
+      "alarm": 1
+    }
+  ],
+  "original": [
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261221,
+      "scores": [
+        0.21000000000000002,
+        0.17000000000000004,
+        0.29,
+        0.38,
+        0.30000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261222,
+      "scores": [
+        0.13,
+        0.32000000000000006,
+        0.42000000000000004,
+        0.42,
+        0.37
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261223,
+      "scores": [
+        0.16999999999999998,
+        0.25,
+        0.48,
+        0.4099999999999999,
+        0.31
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261224,
+      "scores": [
+        0.32000000000000006,
+        0.35999999999999993,
+        0.45999999999999996,
+        0.4,
+        0.35000000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261225,
+      "scores": [
+        0.15000000000000002,
+        0.21000000000000002,
+        0.4,
+        0.35,
+        0.32999999999999996
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261226,
+      "scores": [
+        0.16000000000000003,
+        0.23000000000000004,
+        0.33000000000000007,
+        0.3,
+        0.33999999999999997
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261227,
+      "scores": [
+        0.15000000000000002,
+        0.35,
+        0.42000000000000004,
+        0.33999999999999997,
+        0.31999999999999995
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261228,
+      "scores": [
+        0.23999999999999994,
+        0.31,
+        0.4000000000000001,
+        0.35000000000000003,
+        0.35
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261229,
+      "scores": [
+        0.2899999999999999,
+        0.34,
+        0.3400000000000001,
+        0.31000000000000005,
+        0.23000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261230,
+      "scores": [
+        0.24999999999999994,
+        0.23000000000000004,
+        0.35000000000000003,
+        0.29,
+        0.21000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261231,
+      "scores": [
+        0.18000000000000002,
+        0.22999999999999998,
+        0.4200000000000001,
+        0.47000000000000003,
+        0.37999999999999995
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261232,
+      "scores": [
+        0.27999999999999997,
+        0.3400000000000001,
+        0.42999999999999994,
+        0.41000000000000003,
+        0.39
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261233,
+      "scores": [
+        0.19,
+        0.32000000000000006,
+        0.46,
+        0.47000000000000003,
+        0.44
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261234,
+      "scores": [
+        0.3399999999999999,
+        0.32000000000000006,
+        0.41000000000000003,
+        0.43000000000000005,
+        0.33999999999999997
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261235,
+      "scores": [
+        0.12000000000000005,
+        0.2,
+        0.2700000000000001,
+        0.30000000000000004,
+        0.25
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261236,
+      "scores": [
+        0.26,
+        0.30000000000000004,
+        0.4200000000000001,
+        0.41000000000000003,
+        0.34
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261237,
+      "scores": [
+        0.3,
+        0.26,
+        0.46,
+        0.48,
+        0.36
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261238,
+      "scores": [
+        0.22000000000000003,
+        0.1900000000000001,
+        0.43,
+        0.32999999999999996,
+        0.29999999999999993
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261239,
+      "scores": [
+        0.2099999999999999,
+        0.30999999999999994,
+        0.42000000000000004,
+        0.43000000000000005,
+        0.3999999999999999
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261240,
+      "scores": [
+        0.16999999999999998,
+        0.1899999999999999,
+        0.25999999999999995,
+        0.26000000000000006,
+        0.28
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261241,
+      "scores": [
+        0.28,
+        0.30000000000000004,
+        0.3700000000000001,
+        0.28,
+        0.19
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261242,
+      "scores": [
+        0.32000000000000006,
+        0.36,
+        0.39,
+        0.39,
+        0.39
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261243,
+      "scores": [
+        0.19000000000000009,
+        0.26000000000000006,
+        0.25,
+        0.22000000000000003,
+        0.2899999999999999
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261244,
+      "scores": [
+        0.33999999999999997,
+        0.37,
+        0.47000000000000003,
+        0.48000000000000004,
+        0.31000000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261245,
+      "scores": [
+        0.1700000000000001,
+        0.24000000000000005,
+        0.36,
+        0.30000000000000004,
+        0.39
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261246,
+      "scores": [
+        0.16999999999999998,
+        0.26,
+        0.37000000000000005,
+        0.48,
+        0.45999999999999996
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261247,
+      "scores": [
+        0.37,
+        0.44,
+        0.49,
+        0.24,
+        0.25
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261248,
+      "scores": [
+        0.34,
+        0.3400000000000001,
+        0.48,
+        0.41000000000000003,
+        0.35
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261249,
+      "scores": [
+        0.24000000000000007,
+        0.30000000000000004,
+        0.43000000000000005,
+        0.39,
+        0.61
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        280
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261250,
+      "scores": [
+        0.27999999999999997,
+        0.30000000000000004,
+        0.28,
+        0.28,
+        0.32
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        280
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261251,
+      "scores": [
+        0.29000000000000004,
+        0.33000000000000007,
+        0.44000000000000006,
+        0.2800000000000001,
+        0.25999999999999995
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261252,
+      "scores": [
+        0.2,
+        0.2,
+        0.36000000000000004,
+        0.46,
+        0.4
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261253,
+      "scores": [
+        0.30000000000000004,
+        0.36000000000000004,
+        0.38999999999999996,
+        0.41,
+        0.32999999999999996
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261254,
+      "scores": [
+        0.27,
+        0.2099999999999999,
+        0.28,
+        0.3000000000000001,
+        0.21000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261255,
+      "scores": [
+        0.25999999999999995,
+        0.29000000000000004,
+        0.36,
+        0.2700000000000001,
+        0.42000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        280
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261256,
+      "scores": [
+        0.2,
+        0.45,
+        0.42000000000000004,
+        0.36,
+        0.34
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261257,
+      "scores": [
+        0.33999999999999997,
+        0.33000000000000007,
+        0.45,
+        0.31000000000000005,
+        0.34
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261258,
+      "scores": [
+        0.31,
+        0.4,
+        0.47000000000000003,
+        0.34,
+        0.3
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261259,
+      "scores": [
+        0.27,
+        0.34,
+        0.55,
+        0.44,
+        0.37
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261260,
+      "scores": [
+        0.30000000000000004,
+        0.38,
+        0.42999999999999994,
+        0.45000000000000007,
+        0.32
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261261,
+      "scores": [
+        0.26999999999999996,
+        0.3500000000000001,
+        0.42000000000000004,
+        0.4000000000000001,
+        0.35000000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261262,
+      "scores": [
+        0.32000000000000006,
+        0.3400000000000001,
+        0.44,
+        0.45000000000000007,
+        0.45999999999999996
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        280
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261263,
+      "scores": [
+        0.2899999999999999,
+        0.15999999999999998,
+        0.42000000000000004,
+        0.47,
+        0.45
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261264,
+      "scores": [
+        0.35,
+        0.39,
+        0.37000000000000005,
+        0.26,
+        0.26
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261265,
+      "scores": [
+        0.29000000000000004,
+        0.33,
+        0.31000000000000005,
+        0.27,
+        0.25
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261266,
+      "scores": [
+        0.24000000000000005,
+        0.39,
+        0.49,
+        0.4,
+        0.32999999999999996
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261267,
+      "scores": [
+        0.2900000000000001,
+        0.32000000000000006,
+        0.41,
+        0.31,
+        0.30000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261268,
+      "scores": [
+        0.22999999999999993,
+        0.32000000000000006,
+        0.37000000000000005,
+        0.4600000000000001,
+        0.48000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        280
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261269,
+      "scores": [
+        0.30000000000000004,
+        0.29000000000000004,
+        0.32,
+        0.26,
+        0.29000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261270,
+      "scores": [
+        0.30999999999999994,
+        0.39999999999999997,
+        0.49,
+        0.44,
+        0.34
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261271,
+      "scores": [
+        0.21000000000000005,
+        0.25000000000000006,
+        0.38000000000000006,
+        0.33,
+        0.27
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261272,
+      "scores": [
+        0.32,
+        0.41000000000000003,
+        0.37000000000000005,
+        0.29,
+        0.31
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261273,
+      "scores": [
+        0.30000000000000004,
+        0.35000000000000003,
+        0.45000000000000007,
+        0.37,
+        0.30000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261274,
+      "scores": [
+        0.2700000000000001,
+        0.25999999999999995,
+        0.33999999999999997,
+        0.27,
+        0.19
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261275,
+      "scores": [
+        0.24,
+        0.24,
+        0.37000000000000005,
+        0.4,
+        0.37000000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261276,
+      "scores": [
+        0.27,
+        0.28,
+        0.43000000000000005,
+        0.43000000000000005,
+        0.36000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261277,
+      "scores": [
+        0.21000000000000002,
+        0.26,
+        0.35000000000000003,
+        0.42,
+        0.33
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261278,
+      "scores": [
+        0.33999999999999997,
+        0.45999999999999996,
+        0.45999999999999996,
+        0.42000000000000004,
+        0.32
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261279,
+      "scores": [
+        0.22999999999999998,
+        0.36000000000000004,
+        0.4900000000000001,
+        0.3600000000000001,
+        0.33000000000000007
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261280,
+      "scores": [
+        0.2699999999999999,
+        0.41,
+        0.4099999999999999,
+        0.38,
+        0.33000000000000007
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261281,
+      "scores": [
+        0.25,
+        0.32,
+        0.44999999999999996,
+        0.39,
+        0.42000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261282,
+      "scores": [
+        0.30000000000000004,
+        0.28,
+        0.35000000000000003,
+        0.38,
+        0.3
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261283,
+      "scores": [
+        0.31000000000000005,
+        0.37000000000000005,
+        0.51,
+        0.33,
+        0.37000000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261284,
+      "scores": [
+        0.33000000000000007,
+        0.43000000000000005,
+        0.56,
+        0.44999999999999996,
+        0.34
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261285,
+      "scores": [
+        0.25000000000000006,
+        0.29000000000000004,
+        0.35,
+        0.33999999999999997,
+        0.33000000000000007
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261286,
+      "scores": [
+        0.30000000000000004,
+        0.32999999999999996,
+        0.35,
+        0.31,
+        0.21000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261287,
+      "scores": [
+        0.22000000000000003,
+        0.23,
+        0.42000000000000004,
+        0.43000000000000005,
+        0.39
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261288,
+      "scores": [
+        0.21000000000000002,
+        0.27,
+        0.51,
+        0.48,
+        0.31
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261289,
+      "scores": [
+        0.43000000000000005,
+        0.35,
+        0.41000000000000003,
+        0.26,
+        0.29000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261290,
+      "scores": [
+        0.21,
+        0.33,
+        0.38,
+        0.4100000000000001,
+        0.37
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261291,
+      "scores": [
+        0.21000000000000002,
+        0.29,
+        0.42000000000000004,
+        0.55,
+        0.4700000000000001
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261292,
+      "scores": [
+        0.18,
+        0.27,
+        0.43000000000000005,
+        0.37000000000000005,
+        0.38
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261293,
+      "scores": [
+        0.16999999999999998,
+        0.3,
+        0.39,
+        0.36000000000000004,
+        0.34
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261294,
+      "scores": [
+        0.24000000000000005,
+        0.31,
+        0.33,
+        0.42000000000000004,
+        0.36
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261295,
+      "scores": [
+        0.26,
+        0.4000000000000001,
+        0.4,
+        0.36000000000000004,
+        0.31
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261296,
+      "scores": [
+        0.41000000000000003,
+        0.39000000000000007,
+        0.37,
+        0.21000000000000002,
+        0.23000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261297,
+      "scores": [
+        0.24999999999999994,
+        0.33000000000000007,
+        0.42999999999999994,
+        0.51,
+        0.42
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261298,
+      "scores": [
+        0.17,
+        0.21,
+        0.37999999999999995,
+        0.39000000000000007,
+        0.38
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261299,
+      "scores": [
+        0.15000000000000002,
+        0.32999999999999996,
+        0.43999999999999995,
+        0.38000000000000006,
+        0.34
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261300,
+      "scores": [
+        0.39999999999999997,
+        0.39,
+        0.38999999999999996,
+        0.36000000000000004,
+        0.28
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261301,
+      "scores": [
+        0.26000000000000006,
+        0.29000000000000004,
+        0.44000000000000006,
+        0.38,
+        0.42000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261302,
+      "scores": [
+        0.26,
+        0.42000000000000004,
+        0.52,
+        0.5,
+        0.33
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261303,
+      "scores": [
+        0.25000000000000006,
+        0.38,
+        0.43,
+        0.35000000000000003,
+        0.34
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261304,
+      "scores": [
+        0.31000000000000005,
+        0.5,
+        0.53,
+        0.3400000000000001,
+        0.21000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261305,
+      "scores": [
+        0.27999999999999997,
+        0.2799999999999999,
+        0.27999999999999997,
+        0.20999999999999996,
+        0.22000000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261306,
+      "scores": [
+        0.18999999999999997,
+        0.24000000000000002,
+        0.31,
+        0.43,
+        0.39999999999999997
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261307,
+      "scores": [
+        0.19999999999999996,
+        0.24,
+        0.30999999999999994,
+        0.33,
+        0.35000000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        280
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261308,
+      "scores": [
+        0.26000000000000006,
+        0.4,
+        0.48,
+        0.42000000000000004,
+        0.3400000000000001
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261309,
+      "scores": [
+        0.17000000000000004,
+        0.24000000000000005,
+        0.4,
+        0.47,
+        0.45000000000000007
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261310,
+      "scores": [
+        0.32999999999999996,
+        0.42,
+        0.48000000000000004,
+        0.38,
+        0.28
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261311,
+      "scores": [
+        0.27,
+        0.37,
+        0.48,
+        0.39,
+        0.37
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261312,
+      "scores": [
+        0.2,
+        0.29000000000000004,
+        0.27,
+        0.2,
+        0.2
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261313,
+      "scores": [
+        0.23000000000000004,
+        0.4,
+        0.41000000000000003,
+        0.45,
+        0.41000000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261314,
+      "scores": [
+        0.22999999999999998,
+        0.36999999999999994,
+        0.48,
+        0.4099999999999999,
+        0.30000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261315,
+      "scores": [
+        0.35,
+        0.3,
+        0.35000000000000003,
+        0.29999999999999993,
+        0.24000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261316,
+      "scores": [
+        0.26,
+        0.33,
+        0.41000000000000003,
+        0.35999999999999993,
+        0.27
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261317,
+      "scores": [
+        0.44,
+        0.46,
+        0.37,
+        0.31000000000000005,
+        0.24999999999999994
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261318,
+      "scores": [
+        0.25,
+        0.3700000000000001,
+        0.51,
+        0.39,
+        0.27
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261319,
+      "scores": [
+        0.26,
+        0.30000000000000004,
+        0.37,
+        0.33,
+        0.22000000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261320,
+      "scores": [
+        0.31,
+        0.34,
+        0.54,
+        0.65,
+        0.48
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261221,
+      "scores": [
+        0.16000000000000006,
+        0.235,
+        0.275,
+        0.24999999999999992,
+        0.18499999999999997
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261222,
+      "scores": [
+        0.33000000000000007,
+        0.245,
+        0.255,
+        0.225,
+        0.21500000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261223,
+      "scores": [
+        0.27,
+        0.29000000000000004,
+        0.31500000000000006,
+        0.26,
+        0.24000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261224,
+      "scores": [
+        0.20499999999999996,
+        0.22500000000000006,
+        0.275,
+        0.195,
+        0.16000000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261225,
+      "scores": [
+        0.15500000000000003,
+        0.265,
+        0.28500000000000003,
+        0.275,
+        0.21500000000000002
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261226,
+      "scores": [
+        0.22,
+        0.215,
+        0.2700000000000001,
+        0.17500000000000004,
+        0.15499999999999997
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261227,
+      "scores": [
+        0.24,
+        0.29500000000000004,
+        0.275,
+        0.245,
+        0.19
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261228,
+      "scores": [
+        0.19,
+        0.21000000000000002,
+        0.265,
+        0.24,
+        0.2
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261229,
+      "scores": [
+        0.33999999999999997,
+        0.275,
+        0.35,
+        0.275,
+        0.16500000000000006
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261230,
+      "scores": [
+        0.20499999999999996,
+        0.21,
+        0.315,
+        0.25,
+        0.17500000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261231,
+      "scores": [
+        0.20500000000000002,
+        0.22,
+        0.28500000000000003,
+        0.235,
+        0.14
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261232,
+      "scores": [
+        0.2,
+        0.245,
+        0.30500000000000005,
+        0.3350000000000001,
+        0.235
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261233,
+      "scores": [
+        0.18000000000000005,
+        0.21500000000000008,
+        0.27,
+        0.31500000000000006,
+        0.275
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261234,
+      "scores": [
+        0.23500000000000001,
+        0.31499999999999995,
+        0.32499999999999984,
+        0.32,
+        0.30500000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261235,
+      "scores": [
+        0.32999999999999996,
+        0.39,
+        0.33499999999999996,
+        0.22500000000000006,
+        0.28000000000000014
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261236,
+      "scores": [
+        0.21000000000000005,
+        0.24,
+        0.28500000000000003,
+        0.255,
+        0.26
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261237,
+      "scores": [
+        0.18499999999999997,
+        0.235,
+        0.24,
+        0.20000000000000004,
+        0.18000000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261238,
+      "scores": [
+        0.17500000000000004,
+        0.20500000000000002,
+        0.27,
+        0.23000000000000004,
+        0.23500000000000001
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261239,
+      "scores": [
+        0.2,
+        0.24,
+        0.25500000000000006,
+        0.20500000000000002,
+        0.18500000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261240,
+      "scores": [
+        0.24000000000000002,
+        0.33499999999999996,
+        0.31000000000000005,
+        0.33999999999999997,
+        0.305
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261241,
+      "scores": [
+        0.29000000000000004,
+        0.27,
+        0.28,
+        0.24,
+        0.2
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261242,
+      "scores": [
+        0.21999999999999997,
+        0.255,
+        0.32499999999999996,
+        0.26,
+        0.245
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261243,
+      "scores": [
+        0.23500000000000001,
+        0.26000000000000006,
+        0.31500000000000006,
+        0.24500000000000008,
+        0.19500000000000006
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261244,
+      "scores": [
+        0.27,
+        0.2,
+        0.265,
+        0.2550000000000001,
+        0.21
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261245,
+      "scores": [
+        0.30999999999999994,
+        0.31499999999999995,
+        0.305,
+        0.21500000000000002,
+        0.19500000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261246,
+      "scores": [
+        0.21,
+        0.21499999999999997,
+        0.26499999999999996,
+        0.23500000000000001,
+        0.23000000000000012
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261247,
+      "scores": [
+        0.185,
+        0.215,
+        0.21000000000000002,
+        0.195,
+        0.15000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261248,
+      "scores": [
+        0.175,
+        0.21999999999999997,
+        0.27999999999999997,
+        0.255,
+        0.16000000000000006
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261249,
+      "scores": [
+        0.17500000000000004,
+        0.255,
+        0.22500000000000003,
+        0.21000000000000008,
+        0.18000000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261250,
+      "scores": [
+        0.23000000000000004,
+        0.2300000000000001,
+        0.25000000000000006,
+        0.275,
+        0.2300000000000001
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261251,
+      "scores": [
+        0.19,
+        0.255,
+        0.31500000000000006,
+        0.19,
+        0.13
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261252,
+      "scores": [
+        0.20500000000000002,
+        0.21999999999999997,
+        0.28500000000000003,
+        0.245,
+        0.22
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261253,
+      "scores": [
+        0.16500000000000004,
+        0.18,
+        0.2,
+        0.205,
+        0.1649999999999999
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261254,
+      "scores": [
+        0.25999999999999995,
+        0.28,
+        0.30999999999999994,
+        0.275,
+        0.18500000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261255,
+      "scores": [
+        0.245,
+        0.2749999999999999,
+        0.29000000000000015,
+        0.21000000000000002,
+        0.24
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261256,
+      "scores": [
+        0.2,
+        0.24,
+        0.29500000000000004,
+        0.28,
+        0.24500000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261257,
+      "scores": [
+        0.24999999999999994,
+        0.16999999999999998,
+        0.245,
+        0.245,
+        0.265
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261258,
+      "scores": [
+        0.185,
+        0.245,
+        0.355,
+        0.2849999999999999,
+        0.235
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261259,
+      "scores": [
+        0.195,
+        0.19,
+        0.27,
+        0.275,
+        0.20499999999999996
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261260,
+      "scores": [
+        0.20500000000000007,
+        0.26,
+        0.32999999999999996,
+        0.27999999999999997,
+        0.18500000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261261,
+      "scores": [
+        0.17500000000000004,
+        0.2849999999999999,
+        0.31,
+        0.32000000000000006,
+        0.19000000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261262,
+      "scores": [
+        0.19000000000000003,
+        0.2649999999999999,
+        0.33,
+        0.28,
+        0.265
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261263,
+      "scores": [
+        0.2,
+        0.23,
+        0.27,
+        0.28500000000000003,
+        0.255
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261264,
+      "scores": [
+        0.22500000000000006,
+        0.265,
+        0.28500000000000003,
+        0.32499999999999996,
+        0.24
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261265,
+      "scores": [
+        0.22999999999999995,
+        0.24,
+        0.23500000000000001,
+        0.22,
+        0.205
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261266,
+      "scores": [
+        0.19,
+        0.24,
+        0.23,
+        0.235,
+        0.21000000000000002
+      ],
+      "hit": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261267,
+      "scores": [
+        0.23000000000000004,
+        0.24500000000000002,
+        0.275,
+        0.19500000000000006,
+        0.16999999999999998
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261268,
+      "scores": [
+        0.20500000000000007,
+        0.265,
+        0.28500000000000003,
+        0.26,
+        0.19000000000000006
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261269,
+      "scores": [
+        0.22,
+        0.3,
+        0.265,
+        0.18000000000000005,
+        0.18
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261270,
+      "scores": [
+        0.17500000000000004,
+        0.21500000000000002,
+        0.24,
+        0.22499999999999998,
+        0.20500000000000002
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261271,
+      "scores": [
+        0.27,
+        0.215,
+        0.21000000000000002,
+        0.22499999999999998,
+        0.245
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        280
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261272,
+      "scores": [
+        0.16499999999999998,
+        0.255,
+        0.25,
+        0.225,
+        0.24500000000000005
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261273,
+      "scores": [
+        0.22999999999999998,
+        0.28,
+        0.27999999999999997,
+        0.18000000000000005,
+        0.17500000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261274,
+      "scores": [
+        0.175,
+        0.2,
+        0.27,
+        0.21500000000000005,
+        0.175
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261275,
+      "scores": [
+        0.22500000000000003,
+        0.2,
+        0.285,
+        0.245,
+        0.22500000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261276,
+      "scores": [
+        0.28,
+        0.245,
+        0.28,
+        0.235,
+        0.195
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261277,
+      "scores": [
+        0.225,
+        0.28500000000000003,
+        0.29500000000000004,
+        0.21500000000000002,
+        0.2049999999999999
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261278,
+      "scores": [
+        0.21499999999999997,
+        0.24499999999999997,
+        0.24500000000000005,
+        0.195,
+        0.18000000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261279,
+      "scores": [
+        0.275,
+        0.30500000000000005,
+        0.32999999999999996,
+        0.255,
+        0.21499999999999997
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261280,
+      "scores": [
+        0.18,
+        0.265,
+        0.29000000000000004,
+        0.28,
+        0.21000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261281,
+      "scores": [
+        0.245,
+        0.21000000000000002,
+        0.20500000000000002,
+        0.2,
+        0.21500000000000005
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261282,
+      "scores": [
+        0.24,
+        0.28,
+        0.28,
+        0.26,
+        0.18999999999999997
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261283,
+      "scores": [
+        0.2,
+        0.265,
+        0.355,
+        0.23500000000000001,
+        0.18500000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261284,
+      "scores": [
+        0.265,
+        0.265,
+        0.27,
+        0.18500000000000005,
+        0.17999999999999994
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261285,
+      "scores": [
+        0.21999999999999997,
+        0.27,
+        0.30500000000000005,
+        0.30500000000000005,
+        0.23500000000000001
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261286,
+      "scores": [
+        0.2350000000000001,
+        0.275,
+        0.255,
+        0.23500000000000004,
+        0.2
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261287,
+      "scores": [
+        0.23500000000000001,
+        0.255,
+        0.305,
+        0.2800000000000001,
+        0.22499999999999998
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261288,
+      "scores": [
+        0.195,
+        0.23,
+        0.28,
+        0.265,
+        0.22
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261289,
+      "scores": [
+        0.20499999999999996,
+        0.26,
+        0.245,
+        0.21500000000000002,
+        0.2
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261290,
+      "scores": [
+        0.22999999999999998,
+        0.235,
+        0.265,
+        0.25,
+        0.19999999999999998
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261291,
+      "scores": [
+        0.22500000000000003,
+        0.245,
+        0.28500000000000003,
+        0.22000000000000003,
+        0.155
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261292,
+      "scores": [
+        0.19000000000000009,
+        0.23000000000000004,
+        0.32999999999999996,
+        0.2149999999999999,
+        0.175
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261293,
+      "scores": [
+        0.185,
+        0.21500000000000002,
+        0.27,
+        0.23500000000000001,
+        0.20500000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261294,
+      "scores": [
+        0.215,
+        0.22499999999999998,
+        0.25,
+        0.225,
+        0.175
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261295,
+      "scores": [
+        0.31499999999999995,
+        0.4,
+        0.375,
+        0.25,
+        0.175
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261296,
+      "scores": [
+        0.29500000000000004,
+        0.28,
+        0.28,
+        0.21000000000000002,
+        0.18
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261297,
+      "scores": [
+        0.19000000000000003,
+        0.21,
+        0.275,
+        0.245,
+        0.22000000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261298,
+      "scores": [
+        0.275,
+        0.32499999999999996,
+        0.24500000000000005,
+        0.20500000000000002,
+        0.20500000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261299,
+      "scores": [
+        0.24000000000000005,
+        0.19999999999999998,
+        0.22000000000000003,
+        0.24000000000000002,
+        0.18499999999999997
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261300,
+      "scores": [
+        0.245,
+        0.21500000000000005,
+        0.245,
+        0.225,
+        0.20499999999999993
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261301,
+      "scores": [
+        0.23000000000000004,
+        0.255,
+        0.26,
+        0.23000000000000007,
+        0.21500000000000002
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261302,
+      "scores": [
+        0.21999999999999986,
+        0.19500000000000006,
+        0.24500000000000002,
+        0.21500000000000002,
+        0.245
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261303,
+      "scores": [
+        0.18,
+        0.22,
+        0.25,
+        0.23000000000000004,
+        0.21999999999999995
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261304,
+      "scores": [
+        0.17500000000000004,
+        0.21499999999999994,
+        0.24,
+        0.19500000000000006,
+        0.22000000000000006
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261305,
+      "scores": [
+        0.165,
+        0.26,
+        0.31499999999999995,
+        0.28500000000000003,
+        0.225
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261306,
+      "scores": [
+        0.235,
+        0.21500000000000002,
+        0.235,
+        0.22500000000000003,
+        0.27499999999999997
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        280
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261307,
+      "scores": [
+        0.23,
+        0.21500000000000002,
+        0.255,
+        0.26,
+        0.235
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261308,
+      "scores": [
+        0.22499999999999998,
+        0.22499999999999998,
+        0.26500000000000007,
+        0.26499999999999996,
+        0.18000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261309,
+      "scores": [
+        0.30000000000000004,
+        0.26,
+        0.28,
+        0.22500000000000003,
+        0.21500000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261310,
+      "scores": [
+        0.22000000000000006,
+        0.21000000000000002,
+        0.30000000000000004,
+        0.265,
+        0.23500000000000007
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261311,
+      "scores": [
+        0.275,
+        0.27,
+        0.27999999999999997,
+        0.22000000000000003,
+        0.21500000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261312,
+      "scores": [
+        0.21,
+        0.21999999999999997,
+        0.33,
+        0.28,
+        0.21500000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261313,
+      "scores": [
+        0.21000000000000002,
+        0.205,
+        0.25000000000000006,
+        0.24499999999999994,
+        0.19999999999999998
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261314,
+      "scores": [
+        0.29000000000000004,
+        0.255,
+        0.28500000000000003,
+        0.21000000000000002,
+        0.185
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261315,
+      "scores": [
+        0.23499999999999996,
+        0.2649999999999999,
+        0.2999999999999999,
+        0.19500000000000012,
+        0.25
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261316,
+      "scores": [
+        0.26,
+        0.265,
+        0.19,
+        0.22500000000000003,
+        0.32500000000000007
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        280
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261317,
+      "scores": [
+        0.28,
+        0.25,
+        0.275,
+        0.31000000000000005,
+        0.255
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261318,
+      "scores": [
+        0.255,
+        0.26,
+        0.26,
+        0.18,
+        0.15500000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261319,
+      "scores": [
+        0.245,
+        0.2749999999999999,
+        0.24999999999999997,
+        0.25,
+        0.24500000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        260
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261320,
+      "scores": [
+        0.205,
+        0.22,
+        0.23500000000000001,
+        0.22999999999999998,
+        0.2500000000000001
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        280
+      ],
+      "alarm": true
+    }
+  ],
+  "revised": [
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261221,
+      "scores": [
+        0.21000000000000002,
+        0.17000000000000004,
+        0.29,
+        0.38,
+        0.30000000000000004
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261222,
+      "scores": [
+        0.13,
+        0.32000000000000006,
+        0.42000000000000004,
+        0.42,
+        0.37
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261223,
+      "scores": [
+        0.16999999999999998,
+        0.25,
+        0.48,
+        0.4099999999999999,
+        0.31
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261224,
+      "scores": [
+        0.32000000000000006,
+        0.35999999999999993,
+        0.45999999999999996,
+        0.4,
+        0.35000000000000003
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261225,
+      "scores": [
+        0.15000000000000002,
+        0.21000000000000002,
+        0.4,
+        0.35,
+        0.32999999999999996
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261226,
+      "scores": [
+        0.16000000000000003,
+        0.23000000000000004,
+        0.33000000000000007,
+        0.3,
+        0.33999999999999997
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261227,
+      "scores": [
+        0.15000000000000002,
+        0.35,
+        0.42000000000000004,
+        0.33999999999999997,
+        0.31999999999999995
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261228,
+      "scores": [
+        0.23999999999999994,
+        0.31,
+        0.4000000000000001,
+        0.35000000000000003,
+        0.35
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261229,
+      "scores": [
+        0.2899999999999999,
+        0.34,
+        0.3400000000000001,
+        0.31000000000000005,
+        0.23000000000000004
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261230,
+      "scores": [
+        0.24999999999999994,
+        0.23000000000000004,
+        0.35000000000000003,
+        0.29,
+        0.21000000000000002
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261231,
+      "scores": [
+        0.18000000000000002,
+        0.22999999999999998,
+        0.4200000000000001,
+        0.47000000000000003,
+        0.37999999999999995
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261232,
+      "scores": [
+        0.27999999999999997,
+        0.3400000000000001,
+        0.42999999999999994,
+        0.41000000000000003,
+        0.39
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261233,
+      "scores": [
+        0.19,
+        0.32000000000000006,
+        0.46,
+        0.47000000000000003,
+        0.44
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261234,
+      "scores": [
+        0.3399999999999999,
+        0.32000000000000006,
+        0.41000000000000003,
+        0.43000000000000005,
+        0.33999999999999997
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261235,
+      "scores": [
+        0.12000000000000005,
+        0.2,
+        0.2700000000000001,
+        0.30000000000000004,
+        0.25
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261236,
+      "scores": [
+        0.26,
+        0.30000000000000004,
+        0.4200000000000001,
+        0.41000000000000003,
+        0.34
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261237,
+      "scores": [
+        0.3,
+        0.26,
+        0.46,
+        0.48,
+        0.36
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261238,
+      "scores": [
+        0.22000000000000003,
+        0.1900000000000001,
+        0.43,
+        0.32999999999999996,
+        0.29999999999999993
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261239,
+      "scores": [
+        0.2099999999999999,
+        0.30999999999999994,
+        0.42000000000000004,
+        0.43000000000000005,
+        0.3999999999999999
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261240,
+      "scores": [
+        0.16999999999999998,
+        0.1899999999999999,
+        0.25999999999999995,
+        0.26000000000000006,
+        0.28
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261241,
+      "scores": [
+        0.28,
+        0.30000000000000004,
+        0.3700000000000001,
+        0.28,
+        0.19
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261242,
+      "scores": [
+        0.32000000000000006,
+        0.36,
+        0.39,
+        0.39,
+        0.39
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261243,
+      "scores": [
+        0.19000000000000009,
+        0.26000000000000006,
+        0.25,
+        0.22000000000000003,
+        0.2899999999999999
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261244,
+      "scores": [
+        0.33999999999999997,
+        0.37,
+        0.47000000000000003,
+        0.48000000000000004,
+        0.31000000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261245,
+      "scores": [
+        0.1700000000000001,
+        0.24000000000000005,
+        0.36,
+        0.30000000000000004,
+        0.39
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261246,
+      "scores": [
+        0.16999999999999998,
+        0.26,
+        0.37000000000000005,
+        0.48,
+        0.45999999999999996
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261247,
+      "scores": [
+        0.37,
+        0.44,
+        0.49,
+        0.24,
+        0.25
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261248,
+      "scores": [
+        0.34,
+        0.3400000000000001,
+        0.48,
+        0.41000000000000003,
+        0.35
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261249,
+      "scores": [
+        0.24000000000000007,
+        0.30000000000000004,
+        0.43000000000000005,
+        0.39,
+        0.61
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261250,
+      "scores": [
+        0.27999999999999997,
+        0.30000000000000004,
+        0.28,
+        0.28,
+        0.32
+      ],
+      "hit": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261251,
+      "scores": [
+        0.29000000000000004,
+        0.33000000000000007,
+        0.44000000000000006,
+        0.2800000000000001,
+        0.25999999999999995
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261252,
+      "scores": [
+        0.2,
+        0.2,
+        0.36000000000000004,
+        0.46,
+        0.4
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261253,
+      "scores": [
+        0.30000000000000004,
+        0.36000000000000004,
+        0.38999999999999996,
+        0.41,
+        0.32999999999999996
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261254,
+      "scores": [
+        0.27,
+        0.2099999999999999,
+        0.28,
+        0.3000000000000001,
+        0.21000000000000002
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261255,
+      "scores": [
+        0.25999999999999995,
+        0.29000000000000004,
+        0.36,
+        0.2700000000000001,
+        0.42000000000000004
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261256,
+      "scores": [
+        0.2,
+        0.45,
+        0.42000000000000004,
+        0.36,
+        0.34
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261257,
+      "scores": [
+        0.33999999999999997,
+        0.33000000000000007,
+        0.45,
+        0.31000000000000005,
+        0.34
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261258,
+      "scores": [
+        0.31,
+        0.4,
+        0.47000000000000003,
+        0.34,
+        0.3
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261259,
+      "scores": [
+        0.27,
+        0.34,
+        0.55,
+        0.44,
+        0.37
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261260,
+      "scores": [
+        0.30000000000000004,
+        0.38,
+        0.42999999999999994,
+        0.45000000000000007,
+        0.32
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261261,
+      "scores": [
+        0.26999999999999996,
+        0.3500000000000001,
+        0.42000000000000004,
+        0.4000000000000001,
+        0.35000000000000003
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261262,
+      "scores": [
+        0.32000000000000006,
+        0.3400000000000001,
+        0.44,
+        0.45000000000000007,
+        0.45999999999999996
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261263,
+      "scores": [
+        0.2899999999999999,
+        0.15999999999999998,
+        0.42000000000000004,
+        0.47,
+        0.45
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261264,
+      "scores": [
+        0.35,
+        0.39,
+        0.37000000000000005,
+        0.26,
+        0.26
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261265,
+      "scores": [
+        0.29000000000000004,
+        0.33,
+        0.31000000000000005,
+        0.27,
+        0.25
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261266,
+      "scores": [
+        0.24000000000000005,
+        0.39,
+        0.49,
+        0.4,
+        0.32999999999999996
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261267,
+      "scores": [
+        0.2900000000000001,
+        0.32000000000000006,
+        0.41,
+        0.31,
+        0.30000000000000004
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261268,
+      "scores": [
+        0.22999999999999993,
+        0.32000000000000006,
+        0.37000000000000005,
+        0.4600000000000001,
+        0.48000000000000004
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261269,
+      "scores": [
+        0.30000000000000004,
+        0.29000000000000004,
+        0.32,
+        0.26,
+        0.29000000000000004
+      ],
+      "hit": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261270,
+      "scores": [
+        0.30999999999999994,
+        0.39999999999999997,
+        0.49,
+        0.44,
+        0.34
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261271,
+      "scores": [
+        0.21000000000000005,
+        0.25000000000000006,
+        0.38000000000000006,
+        0.33,
+        0.27
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261272,
+      "scores": [
+        0.32,
+        0.41000000000000003,
+        0.37000000000000005,
+        0.29,
+        0.31
+      ],
+      "hit": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261273,
+      "scores": [
+        0.30000000000000004,
+        0.35000000000000003,
+        0.45000000000000007,
+        0.37,
+        0.30000000000000004
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261274,
+      "scores": [
+        0.2700000000000001,
+        0.25999999999999995,
+        0.33999999999999997,
+        0.27,
+        0.19
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261275,
+      "scores": [
+        0.24,
+        0.24,
+        0.37000000000000005,
+        0.4,
+        0.37000000000000005
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261276,
+      "scores": [
+        0.27,
+        0.28,
+        0.43000000000000005,
+        0.43000000000000005,
+        0.36000000000000004
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261277,
+      "scores": [
+        0.21000000000000002,
+        0.26,
+        0.35000000000000003,
+        0.42,
+        0.33
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261278,
+      "scores": [
+        0.33999999999999997,
+        0.45999999999999996,
+        0.45999999999999996,
+        0.42000000000000004,
+        0.32
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261279,
+      "scores": [
+        0.22999999999999998,
+        0.36000000000000004,
+        0.4900000000000001,
+        0.3600000000000001,
+        0.33000000000000007
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261280,
+      "scores": [
+        0.2699999999999999,
+        0.41,
+        0.4099999999999999,
+        0.38,
+        0.33000000000000007
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261281,
+      "scores": [
+        0.25,
+        0.32,
+        0.44999999999999996,
+        0.39,
+        0.42000000000000004
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261282,
+      "scores": [
+        0.30000000000000004,
+        0.28,
+        0.35000000000000003,
+        0.38,
+        0.3
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261283,
+      "scores": [
+        0.31000000000000005,
+        0.37000000000000005,
+        0.51,
+        0.33,
+        0.37000000000000005
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261284,
+      "scores": [
+        0.33000000000000007,
+        0.43000000000000005,
+        0.56,
+        0.44999999999999996,
+        0.34
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261285,
+      "scores": [
+        0.25000000000000006,
+        0.29000000000000004,
+        0.35,
+        0.33999999999999997,
+        0.33000000000000007
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261286,
+      "scores": [
+        0.30000000000000004,
+        0.32999999999999996,
+        0.35,
+        0.31,
+        0.21000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261287,
+      "scores": [
+        0.22000000000000003,
+        0.23,
+        0.42000000000000004,
+        0.43000000000000005,
+        0.39
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261288,
+      "scores": [
+        0.21000000000000002,
+        0.27,
+        0.51,
+        0.48,
+        0.31
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261289,
+      "scores": [
+        0.43000000000000005,
+        0.35,
+        0.41000000000000003,
+        0.26,
+        0.29000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261290,
+      "scores": [
+        0.21,
+        0.33,
+        0.38,
+        0.4100000000000001,
+        0.37
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261291,
+      "scores": [
+        0.21000000000000002,
+        0.29,
+        0.42000000000000004,
+        0.55,
+        0.4700000000000001
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261292,
+      "scores": [
+        0.18,
+        0.27,
+        0.43000000000000005,
+        0.37000000000000005,
+        0.38
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261293,
+      "scores": [
+        0.16999999999999998,
+        0.3,
+        0.39,
+        0.36000000000000004,
+        0.34
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261294,
+      "scores": [
+        0.24000000000000005,
+        0.31,
+        0.33,
+        0.42000000000000004,
+        0.36
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261295,
+      "scores": [
+        0.26,
+        0.4000000000000001,
+        0.4,
+        0.36000000000000004,
+        0.31
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261296,
+      "scores": [
+        0.41000000000000003,
+        0.39000000000000007,
+        0.37,
+        0.21000000000000002,
+        0.23000000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261297,
+      "scores": [
+        0.24999999999999994,
+        0.33000000000000007,
+        0.42999999999999994,
+        0.51,
+        0.42
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261298,
+      "scores": [
+        0.17,
+        0.21,
+        0.37999999999999995,
+        0.39000000000000007,
+        0.38
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261299,
+      "scores": [
+        0.15000000000000002,
+        0.32999999999999996,
+        0.43999999999999995,
+        0.38000000000000006,
+        0.34
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261300,
+      "scores": [
+        0.39999999999999997,
+        0.39,
+        0.38999999999999996,
+        0.36000000000000004,
+        0.28
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261301,
+      "scores": [
+        0.26000000000000006,
+        0.29000000000000004,
+        0.44000000000000006,
+        0.38,
+        0.42000000000000004
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261302,
+      "scores": [
+        0.26,
+        0.42000000000000004,
+        0.52,
+        0.5,
+        0.33
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261303,
+      "scores": [
+        0.25000000000000006,
+        0.38,
+        0.43,
+        0.35000000000000003,
+        0.34
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261304,
+      "scores": [
+        0.31000000000000005,
+        0.5,
+        0.53,
+        0.3400000000000001,
+        0.21000000000000002
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261305,
+      "scores": [
+        0.27999999999999997,
+        0.2799999999999999,
+        0.27999999999999997,
+        0.20999999999999996,
+        0.22000000000000003
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261306,
+      "scores": [
+        0.18999999999999997,
+        0.24000000000000002,
+        0.31,
+        0.43,
+        0.39999999999999997
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261307,
+      "scores": [
+        0.19999999999999996,
+        0.24,
+        0.30999999999999994,
+        0.33,
+        0.35000000000000003
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261308,
+      "scores": [
+        0.26000000000000006,
+        0.4,
+        0.48,
+        0.42000000000000004,
+        0.3400000000000001
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261309,
+      "scores": [
+        0.17000000000000004,
+        0.24000000000000005,
+        0.4,
+        0.47,
+        0.45000000000000007
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261310,
+      "scores": [
+        0.32999999999999996,
+        0.42,
+        0.48000000000000004,
+        0.38,
+        0.28
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261311,
+      "scores": [
+        0.27,
+        0.37,
+        0.48,
+        0.39,
+        0.37
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261312,
+      "scores": [
+        0.2,
+        0.29000000000000004,
+        0.27,
+        0.2,
+        0.2
+      ],
+      "hit": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261313,
+      "scores": [
+        0.23000000000000004,
+        0.4,
+        0.41000000000000003,
+        0.45,
+        0.41000000000000003
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261314,
+      "scores": [
+        0.22999999999999998,
+        0.36999999999999994,
+        0.48,
+        0.4099999999999999,
+        0.30000000000000004
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261315,
+      "scores": [
+        0.35,
+        0.3,
+        0.35000000000000003,
+        0.29999999999999993,
+        0.24000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261316,
+      "scores": [
+        0.26,
+        0.33,
+        0.41000000000000003,
+        0.35999999999999993,
+        0.27
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261317,
+      "scores": [
+        0.44,
+        0.46,
+        0.37,
+        0.31000000000000005,
+        0.24999999999999994
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261318,
+      "scores": [
+        0.25,
+        0.3700000000000001,
+        0.51,
+        0.39,
+        0.27
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261319,
+      "scores": [
+        0.26,
+        0.30000000000000004,
+        0.37,
+        0.33,
+        0.22000000000000003
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "TopologyTest",
+      "rho": 0.9,
+      "seed": 20261320,
+      "scores": [
+        0.31,
+        0.34,
+        0.54,
+        0.65,
+        0.48
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261221,
+      "scores": [
+        0.16000000000000006,
+        0.235,
+        0.275,
+        0.24999999999999992,
+        0.18499999999999997
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261222,
+      "scores": [
+        0.33000000000000007,
+        0.245,
+        0.255,
+        0.225,
+        0.21500000000000002
+      ],
+      "hit": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261223,
+      "scores": [
+        0.27,
+        0.29000000000000004,
+        0.31500000000000006,
+        0.26,
+        0.24000000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261224,
+      "scores": [
+        0.20499999999999996,
+        0.22500000000000006,
+        0.275,
+        0.195,
+        0.16000000000000003
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261225,
+      "scores": [
+        0.15500000000000003,
+        0.265,
+        0.28500000000000003,
+        0.275,
+        0.21500000000000002
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261226,
+      "scores": [
+        0.22,
+        0.215,
+        0.2700000000000001,
+        0.17500000000000004,
+        0.15499999999999997
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261227,
+      "scores": [
+        0.24,
+        0.29500000000000004,
+        0.275,
+        0.245,
+        0.19
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261228,
+      "scores": [
+        0.19,
+        0.21000000000000002,
+        0.265,
+        0.24,
+        0.2
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261229,
+      "scores": [
+        0.33999999999999997,
+        0.275,
+        0.35,
+        0.275,
+        0.16500000000000006
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261230,
+      "scores": [
+        0.20499999999999996,
+        0.21,
+        0.315,
+        0.25,
+        0.17500000000000004
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261231,
+      "scores": [
+        0.20500000000000002,
+        0.22,
+        0.28500000000000003,
+        0.235,
+        0.14
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261232,
+      "scores": [
+        0.2,
+        0.245,
+        0.30500000000000005,
+        0.3350000000000001,
+        0.235
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261233,
+      "scores": [
+        0.18000000000000005,
+        0.21500000000000008,
+        0.27,
+        0.31500000000000006,
+        0.275
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261234,
+      "scores": [
+        0.23500000000000001,
+        0.31499999999999995,
+        0.32499999999999984,
+        0.32,
+        0.30500000000000005
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261235,
+      "scores": [
+        0.32999999999999996,
+        0.39,
+        0.33499999999999996,
+        0.22500000000000006,
+        0.28000000000000014
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261236,
+      "scores": [
+        0.21000000000000005,
+        0.24,
+        0.28500000000000003,
+        0.255,
+        0.26
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261237,
+      "scores": [
+        0.18499999999999997,
+        0.235,
+        0.24,
+        0.20000000000000004,
+        0.18000000000000005
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261238,
+      "scores": [
+        0.17500000000000004,
+        0.20500000000000002,
+        0.27,
+        0.23000000000000004,
+        0.23500000000000001
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261239,
+      "scores": [
+        0.2,
+        0.24,
+        0.25500000000000006,
+        0.20500000000000002,
+        0.18500000000000003
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261240,
+      "scores": [
+        0.24000000000000002,
+        0.33499999999999996,
+        0.31000000000000005,
+        0.33999999999999997,
+        0.305
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261241,
+      "scores": [
+        0.29000000000000004,
+        0.27,
+        0.28,
+        0.24,
+        0.2
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261242,
+      "scores": [
+        0.21999999999999997,
+        0.255,
+        0.32499999999999996,
+        0.26,
+        0.245
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261243,
+      "scores": [
+        0.23500000000000001,
+        0.26000000000000006,
+        0.31500000000000006,
+        0.24500000000000008,
+        0.19500000000000006
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261244,
+      "scores": [
+        0.27,
+        0.2,
+        0.265,
+        0.2550000000000001,
+        0.21
+      ],
+      "hit": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261245,
+      "scores": [
+        0.30999999999999994,
+        0.31499999999999995,
+        0.305,
+        0.21500000000000002,
+        0.19500000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261246,
+      "scores": [
+        0.21,
+        0.21499999999999997,
+        0.26499999999999996,
+        0.23500000000000001,
+        0.23000000000000012
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261247,
+      "scores": [
+        0.185,
+        0.215,
+        0.21000000000000002,
+        0.195,
+        0.15000000000000002
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261248,
+      "scores": [
+        0.175,
+        0.21999999999999997,
+        0.27999999999999997,
+        0.255,
+        0.16000000000000006
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261249,
+      "scores": [
+        0.17500000000000004,
+        0.255,
+        0.22500000000000003,
+        0.21000000000000008,
+        0.18000000000000005
+      ],
+      "hit": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261250,
+      "scores": [
+        0.23000000000000004,
+        0.2300000000000001,
+        0.25000000000000006,
+        0.275,
+        0.2300000000000001
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261251,
+      "scores": [
+        0.19,
+        0.255,
+        0.31500000000000006,
+        0.19,
+        0.13
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261252,
+      "scores": [
+        0.20500000000000002,
+        0.21999999999999997,
+        0.28500000000000003,
+        0.245,
+        0.22
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261253,
+      "scores": [
+        0.16500000000000004,
+        0.18,
+        0.2,
+        0.205,
+        0.1649999999999999
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261254,
+      "scores": [
+        0.25999999999999995,
+        0.28,
+        0.30999999999999994,
+        0.275,
+        0.18500000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261255,
+      "scores": [
+        0.245,
+        0.2749999999999999,
+        0.29000000000000015,
+        0.21000000000000002,
+        0.24
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261256,
+      "scores": [
+        0.2,
+        0.24,
+        0.29500000000000004,
+        0.28,
+        0.24500000000000005
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261257,
+      "scores": [
+        0.24999999999999994,
+        0.16999999999999998,
+        0.245,
+        0.245,
+        0.265
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261258,
+      "scores": [
+        0.185,
+        0.245,
+        0.355,
+        0.2849999999999999,
+        0.235
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261259,
+      "scores": [
+        0.195,
+        0.19,
+        0.27,
+        0.275,
+        0.20499999999999996
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261260,
+      "scores": [
+        0.20500000000000007,
+        0.26,
+        0.32999999999999996,
+        0.27999999999999997,
+        0.18500000000000003
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261261,
+      "scores": [
+        0.17500000000000004,
+        0.2849999999999999,
+        0.31,
+        0.32000000000000006,
+        0.19000000000000003
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261262,
+      "scores": [
+        0.19000000000000003,
+        0.2649999999999999,
+        0.33,
+        0.28,
+        0.265
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261263,
+      "scores": [
+        0.2,
+        0.23,
+        0.27,
+        0.28500000000000003,
+        0.255
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261264,
+      "scores": [
+        0.22500000000000006,
+        0.265,
+        0.28500000000000003,
+        0.32499999999999996,
+        0.24
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261265,
+      "scores": [
+        0.22999999999999995,
+        0.24,
+        0.23500000000000001,
+        0.22,
+        0.205
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261266,
+      "scores": [
+        0.19,
+        0.24,
+        0.23,
+        0.235,
+        0.21000000000000002
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261267,
+      "scores": [
+        0.23000000000000004,
+        0.24500000000000002,
+        0.275,
+        0.19500000000000006,
+        0.16999999999999998
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261268,
+      "scores": [
+        0.20500000000000007,
+        0.265,
+        0.28500000000000003,
+        0.26,
+        0.19000000000000006
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261269,
+      "scores": [
+        0.22,
+        0.3,
+        0.265,
+        0.18000000000000005,
+        0.18
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261270,
+      "scores": [
+        0.17500000000000004,
+        0.21500000000000002,
+        0.24,
+        0.22499999999999998,
+        0.20500000000000002
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261271,
+      "scores": [
+        0.27,
+        0.215,
+        0.21000000000000002,
+        0.22499999999999998,
+        0.245
+      ],
+      "hit": [
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261272,
+      "scores": [
+        0.16499999999999998,
+        0.255,
+        0.25,
+        0.225,
+        0.24500000000000005
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261273,
+      "scores": [
+        0.22999999999999998,
+        0.28,
+        0.27999999999999997,
+        0.18000000000000005,
+        0.17500000000000004
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261274,
+      "scores": [
+        0.175,
+        0.2,
+        0.27,
+        0.21500000000000005,
+        0.175
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261275,
+      "scores": [
+        0.22500000000000003,
+        0.2,
+        0.285,
+        0.245,
+        0.22500000000000003
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261276,
+      "scores": [
+        0.28,
+        0.245,
+        0.28,
+        0.235,
+        0.195
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261277,
+      "scores": [
+        0.225,
+        0.28500000000000003,
+        0.29500000000000004,
+        0.21500000000000002,
+        0.2049999999999999
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261278,
+      "scores": [
+        0.21499999999999997,
+        0.24499999999999997,
+        0.24500000000000005,
+        0.195,
+        0.18000000000000005
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261279,
+      "scores": [
+        0.275,
+        0.30500000000000005,
+        0.32999999999999996,
+        0.255,
+        0.21499999999999997
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261280,
+      "scores": [
+        0.18,
+        0.265,
+        0.29000000000000004,
+        0.28,
+        0.21000000000000002
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261281,
+      "scores": [
+        0.245,
+        0.21000000000000002,
+        0.20500000000000002,
+        0.2,
+        0.21500000000000005
+      ],
+      "hit": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261282,
+      "scores": [
+        0.24,
+        0.28,
+        0.28,
+        0.26,
+        0.18999999999999997
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261283,
+      "scores": [
+        0.2,
+        0.265,
+        0.355,
+        0.23500000000000001,
+        0.18500000000000003
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261284,
+      "scores": [
+        0.265,
+        0.265,
+        0.27,
+        0.18500000000000005,
+        0.17999999999999994
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261285,
+      "scores": [
+        0.21999999999999997,
+        0.27,
+        0.30500000000000005,
+        0.30500000000000005,
+        0.23500000000000001
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261286,
+      "scores": [
+        0.2350000000000001,
+        0.275,
+        0.255,
+        0.23500000000000004,
+        0.2
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261287,
+      "scores": [
+        0.23500000000000001,
+        0.255,
+        0.305,
+        0.2800000000000001,
+        0.22499999999999998
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261288,
+      "scores": [
+        0.195,
+        0.23,
+        0.28,
+        0.265,
+        0.22
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261289,
+      "scores": [
+        0.20499999999999996,
+        0.26,
+        0.245,
+        0.21500000000000002,
+        0.2
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261290,
+      "scores": [
+        0.22999999999999998,
+        0.235,
+        0.265,
+        0.25,
+        0.19999999999999998
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261291,
+      "scores": [
+        0.22500000000000003,
+        0.245,
+        0.28500000000000003,
+        0.22000000000000003,
+        0.155
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261292,
+      "scores": [
+        0.19000000000000009,
+        0.23000000000000004,
+        0.32999999999999996,
+        0.2149999999999999,
+        0.175
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261293,
+      "scores": [
+        0.185,
+        0.21500000000000002,
+        0.27,
+        0.23500000000000001,
+        0.20500000000000002
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261294,
+      "scores": [
+        0.215,
+        0.22499999999999998,
+        0.25,
+        0.225,
+        0.175
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261295,
+      "scores": [
+        0.31499999999999995,
+        0.4,
+        0.375,
+        0.25,
+        0.175
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261296,
+      "scores": [
+        0.29500000000000004,
+        0.28,
+        0.28,
+        0.21000000000000002,
+        0.18
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261297,
+      "scores": [
+        0.19000000000000003,
+        0.21,
+        0.275,
+        0.245,
+        0.22000000000000003
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261298,
+      "scores": [
+        0.275,
+        0.32499999999999996,
+        0.24500000000000005,
+        0.20500000000000002,
+        0.20500000000000004
+      ],
+      "hit": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261299,
+      "scores": [
+        0.24000000000000005,
+        0.19999999999999998,
+        0.22000000000000003,
+        0.24000000000000002,
+        0.18499999999999997
+      ],
+      "hit": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261300,
+      "scores": [
+        0.245,
+        0.21500000000000005,
+        0.245,
+        0.225,
+        0.20499999999999993
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261301,
+      "scores": [
+        0.23000000000000004,
+        0.255,
+        0.26,
+        0.23000000000000007,
+        0.21500000000000002
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261302,
+      "scores": [
+        0.21999999999999986,
+        0.19500000000000006,
+        0.24500000000000002,
+        0.21500000000000002,
+        0.245
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261303,
+      "scores": [
+        0.18,
+        0.22,
+        0.25,
+        0.23000000000000004,
+        0.21999999999999995
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261304,
+      "scores": [
+        0.17500000000000004,
+        0.21499999999999994,
+        0.24,
+        0.19500000000000006,
+        0.22000000000000006
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261305,
+      "scores": [
+        0.165,
+        0.26,
+        0.31499999999999995,
+        0.28500000000000003,
+        0.225
+      ],
+      "hit": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261306,
+      "scores": [
+        0.235,
+        0.21500000000000002,
+        0.235,
+        0.22500000000000003,
+        0.27499999999999997
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261307,
+      "scores": [
+        0.23,
+        0.21500000000000002,
+        0.255,
+        0.26,
+        0.235
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261308,
+      "scores": [
+        0.22499999999999998,
+        0.22499999999999998,
+        0.26500000000000007,
+        0.26499999999999996,
+        0.18000000000000002
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261309,
+      "scores": [
+        0.30000000000000004,
+        0.26,
+        0.28,
+        0.22500000000000003,
+        0.21500000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261310,
+      "scores": [
+        0.22000000000000006,
+        0.21000000000000002,
+        0.30000000000000004,
+        0.265,
+        0.23500000000000007
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261311,
+      "scores": [
+        0.275,
+        0.27,
+        0.27999999999999997,
+        0.22000000000000003,
+        0.21500000000000002
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "cp": [
+        240
+      ],
+      "alarm": true
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261312,
+      "scores": [
+        0.21,
+        0.21999999999999997,
+        0.33,
+        0.28,
+        0.21500000000000002
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261313,
+      "scores": [
+        0.21000000000000002,
+        0.205,
+        0.25000000000000006,
+        0.24499999999999994,
+        0.19999999999999998
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261314,
+      "scores": [
+        0.29000000000000004,
+        0.255,
+        0.28500000000000003,
+        0.21000000000000002,
+        0.185
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261315,
+      "scores": [
+        0.23499999999999996,
+        0.2649999999999999,
+        0.2999999999999999,
+        0.19500000000000012,
+        0.25
+      ],
+      "hit": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261316,
+      "scores": [
+        0.26,
+        0.265,
+        0.19,
+        0.22500000000000003,
+        0.32500000000000007
+      ],
+      "hit": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261317,
+      "scores": [
+        0.28,
+        0.25,
+        0.275,
+        0.31000000000000005,
+        0.255
+      ],
+      "hit": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261318,
+      "scores": [
+        0.255,
+        0.26,
+        0.26,
+        0.18,
+        0.15500000000000003
+      ],
+      "hit": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261319,
+      "scores": [
+        0.245,
+        0.2749999999999999,
+        0.24999999999999997,
+        0.25,
+        0.24500000000000005
+      ],
+      "hit": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    },
+    {
+      "method": "KSTest",
+      "rho": 0.9,
+      "seed": 20261320,
+      "scores": [
+        0.205,
+        0.22,
+        0.23500000000000001,
+        0.22999999999999998,
+        0.2500000000000001
+      ],
+      "hit": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cp": [],
+      "alarm": false
+    }
+  ]
+}

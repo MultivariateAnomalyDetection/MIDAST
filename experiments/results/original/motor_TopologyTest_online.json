@@ -1,0 +1,1192 @@
+{
+  "case": "motor",
+  "method": "TopologyTest",
+  "mode": "online",
+  "cp": [
+    7400
+  ],
+  "alarms": [
+    7599
+  ],
+  "elapsed_s": 215.6223500870001,
+  "settings": {
+    "window_size": 200,
+    "shift": 100,
+    "alpha": 0.1,
+    "persistence_r": 3,
+    "bn": 100,
+    "intra_window_step": 1,
+    "gap": 0,
+    "max_no_changes": null,
+    "loops": 100,
+    "seed": 20261220,
+    "curve_type": "betti_fast",
+    "fast_or_accurate": "fast"
+  },
+  "trace": [
+    {
+      "boundary": 200,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.195,
+      "calibration": true
+    },
+    {
+      "boundary": 400,
+      "pvalue": 0.5742574257425742,
+      "statistic": 0.12499999999999999,
+      "calibration": false
+    },
+    {
+      "boundary": 500,
+      "pvalue": 0.0594059405940594,
+      "statistic": 0.075,
+      "calibration": false
+    },
+    {
+      "boundary": 600,
+      "pvalue": 0.8118811881188119,
+      "statistic": 0.11500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 700,
+      "pvalue": 0.8118811881188119,
+      "statistic": 0.105,
+      "calibration": false
+    },
+    {
+      "boundary": 800,
+      "pvalue": 0.19801980198019803,
+      "statistic": 0.15,
+      "calibration": false
+    },
+    {
+      "boundary": 900,
+      "pvalue": 0.594059405940594,
+      "statistic": 0.125,
+      "calibration": false
+    },
+    {
+      "boundary": 1000,
+      "pvalue": 0.297029702970297,
+      "statistic": 0.13999999999999999,
+      "calibration": false
+    },
+    {
+      "boundary": 1100,
+      "pvalue": 0.9900990099009901,
+      "statistic": 0.12,
+      "calibration": false
+    },
+    {
+      "boundary": 1200,
+      "pvalue": 0.25742574257425743,
+      "statistic": 0.14500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 1300,
+      "pvalue": 0.25742574257425743,
+      "statistic": 0.14500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 1400,
+      "pvalue": 0.7920792079207921,
+      "statistic": 0.12000000000000001,
+      "calibration": false
+    },
+    {
+      "boundary": 1500,
+      "pvalue": 0.43564356435643564,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 1600,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.18000000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 1700,
+      "pvalue": 0.6732673267326733,
+      "statistic": 0.125,
+      "calibration": false
+    },
+    {
+      "boundary": 1800,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.23500000000000001,
+      "calibration": false
+    },
+    {
+      "boundary": 1900,
+      "pvalue": 0.3564356435643564,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 2000,
+      "pvalue": 0.7524752475247525,
+      "statistic": 0.11999999999999998,
+      "calibration": false
+    },
+    {
+      "boundary": 2100,
+      "pvalue": 0.9900990099009901,
+      "statistic": 0.10999999999999999,
+      "calibration": false
+    },
+    {
+      "boundary": 2200,
+      "pvalue": 0.9108910891089109,
+      "statistic": 0.12500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 2300,
+      "pvalue": 0.4158415841584158,
+      "statistic": 0.1,
+      "calibration": false
+    },
+    {
+      "boundary": 2400,
+      "pvalue": 0.37623762376237624,
+      "statistic": 0.1,
+      "calibration": false
+    },
+    {
+      "boundary": 2500,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.22500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 2600,
+      "pvalue": 0.6336633663366337,
+      "statistic": 0.11,
+      "calibration": false
+    },
+    {
+      "boundary": 2700,
+      "pvalue": 0.7326732673267327,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 2800,
+      "pvalue": 0.5742574257425742,
+      "statistic": 0.105,
+      "calibration": false
+    },
+    {
+      "boundary": 2900,
+      "pvalue": 0.45544554455445546,
+      "statistic": 0.13999999999999996,
+      "calibration": false
+    },
+    {
+      "boundary": 3000,
+      "pvalue": 0.43564356435643564,
+      "statistic": 0.09999999999999995,
+      "calibration": false
+    },
+    {
+      "boundary": 3100,
+      "pvalue": 0.8910891089108911,
+      "statistic": 0.115,
+      "calibration": false
+    },
+    {
+      "boundary": 3200,
+      "pvalue": 0.37623762376237624,
+      "statistic": 0.14,
+      "calibration": false
+    },
+    {
+      "boundary": 3300,
+      "pvalue": 0.4158415841584158,
+      "statistic": 0.135,
+      "calibration": false
+    },
+    {
+      "boundary": 3400,
+      "pvalue": 0.45544554455445546,
+      "statistic": 0.135,
+      "calibration": false
+    },
+    {
+      "boundary": 3500,
+      "pvalue": 0.25742574257425743,
+      "statistic": 0.15000000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 3600,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.19500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 3700,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.22499999999999998,
+      "calibration": false
+    },
+    {
+      "boundary": 3800,
+      "pvalue": 0.9504950495049505,
+      "statistic": 0.12,
+      "calibration": false
+    },
+    {
+      "boundary": 3900,
+      "pvalue": 0.19801980198019803,
+      "statistic": 0.08500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 4000,
+      "pvalue": 0.4158415841584158,
+      "statistic": 0.145,
+      "calibration": false
+    },
+    {
+      "boundary": 4100,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.18,
+      "calibration": false
+    },
+    {
+      "boundary": 4200,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.195,
+      "calibration": false
+    },
+    {
+      "boundary": 4300,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.18,
+      "calibration": false
+    },
+    {
+      "boundary": 4400,
+      "pvalue": 0.297029702970297,
+      "statistic": 0.095,
+      "calibration": false
+    },
+    {
+      "boundary": 4500,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.20500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 4600,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.16999999999999998,
+      "calibration": false
+    },
+    {
+      "boundary": 4700,
+      "pvalue": 0.07920792079207921,
+      "statistic": 0.15500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 4800,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.20500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 4900,
+      "pvalue": 0.297029702970297,
+      "statistic": 0.14999999999999997,
+      "calibration": false
+    },
+    {
+      "boundary": 5000,
+      "pvalue": 0.9108910891089109,
+      "statistic": 0.125,
+      "calibration": false
+    },
+    {
+      "boundary": 5100,
+      "pvalue": 0.07920792079207921,
+      "statistic": 0.175,
+      "calibration": false
+    },
+    {
+      "boundary": 5200,
+      "pvalue": 0.19801980198019803,
+      "statistic": 0.15,
+      "calibration": false
+    },
+    {
+      "boundary": 5300,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.18500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 5400,
+      "pvalue": 0.8712871287128713,
+      "statistic": 0.12499999999999999,
+      "calibration": false
+    },
+    {
+      "boundary": 5500,
+      "pvalue": 0.7128712871287128,
+      "statistic": 0.125,
+      "calibration": false
+    },
+    {
+      "boundary": 5600,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.19,
+      "calibration": false
+    },
+    {
+      "boundary": 5700,
+      "pvalue": 0.1188118811881188,
+      "statistic": 0.175,
+      "calibration": false
+    },
+    {
+      "boundary": 5800,
+      "pvalue": 0.693069306930693,
+      "statistic": 0.11499999999999999,
+      "calibration": false
+    },
+    {
+      "boundary": 5900,
+      "pvalue": 0.1188118811881188,
+      "statistic": 0.16499999999999998,
+      "calibration": false
+    },
+    {
+      "boundary": 6000,
+      "pvalue": 0.1188118811881188,
+      "statistic": 0.15499999999999997,
+      "calibration": false
+    },
+    {
+      "boundary": 6100,
+      "pvalue": 0.3564356435643564,
+      "statistic": 0.09000000000000001,
+      "calibration": false
+    },
+    {
+      "boundary": 6200,
+      "pvalue": 0.09900990099009901,
+      "statistic": 0.175,
+      "calibration": false
+    },
+    {
+      "boundary": 6300,
+      "pvalue": 0.09900990099009901,
+      "statistic": 0.16000000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 6400,
+      "pvalue": 0.5544554455445545,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 6500,
+      "pvalue": 0.8316831683168316,
+      "statistic": 0.11499999999999999,
+      "calibration": false
+    },
+    {
+      "boundary": 6600,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.20500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 6700,
+      "pvalue": 0.25742574257425743,
+      "statistic": 0.15500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 6800,
+      "pvalue": 0.7128712871287128,
+      "statistic": 0.10500000000000001,
+      "calibration": false
+    },
+    {
+      "boundary": 6900,
+      "pvalue": 0.693069306930693,
+      "statistic": 0.11,
+      "calibration": false
+    },
+    {
+      "boundary": 7000,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.195,
+      "calibration": false
+    },
+    {
+      "boundary": 7100,
+      "pvalue": 0.4158415841584158,
+      "statistic": 0.14500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 7200,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.19999999999999996,
+      "calibration": false
+    },
+    {
+      "boundary": 7300,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.38,
+      "calibration": false
+    },
+    {
+      "boundary": 7400,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.44,
+      "calibration": false
+    },
+    {
+      "boundary": 7600,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.365,
+      "calibration": true
+    },
+    {
+      "boundary": 7800,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.20000000000000004,
+      "calibration": false
+    },
+    {
+      "boundary": 7900,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.24,
+      "calibration": false
+    },
+    {
+      "boundary": 8000,
+      "pvalue": 0.297029702970297,
+      "statistic": 0.15499999999999997,
+      "calibration": false
+    },
+    {
+      "boundary": 8100,
+      "pvalue": 0.33663366336633666,
+      "statistic": 0.10999999999999999,
+      "calibration": false
+    },
+    {
+      "boundary": 8200,
+      "pvalue": 0.9306930693069307,
+      "statistic": 0.12000000000000001,
+      "calibration": false
+    },
+    {
+      "boundary": 8300,
+      "pvalue": 0.6534653465346535,
+      "statistic": 0.13000000000000006,
+      "calibration": false
+    },
+    {
+      "boundary": 8400,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.32500000000000007,
+      "calibration": false
+    },
+    {
+      "boundary": 8500,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.22500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 8600,
+      "pvalue": 0.9306930693069307,
+      "statistic": 0.12500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 8700,
+      "pvalue": 1.0,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 8800,
+      "pvalue": 0.07920792079207921,
+      "statistic": 0.175,
+      "calibration": false
+    },
+    {
+      "boundary": 8900,
+      "pvalue": 0.6138613861386139,
+      "statistic": 0.11000000000000001,
+      "calibration": false
+    },
+    {
+      "boundary": 9000,
+      "pvalue": 0.1188118811881188,
+      "statistic": 0.18,
+      "calibration": false
+    },
+    {
+      "boundary": 9100,
+      "pvalue": 0.19801980198019803,
+      "statistic": 0.09999999999999999,
+      "calibration": false
+    },
+    {
+      "boundary": 9200,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.235,
+      "calibration": false
+    },
+    {
+      "boundary": 9300,
+      "pvalue": 0.5148514851485149,
+      "statistic": 0.14000000000000004,
+      "calibration": false
+    },
+    {
+      "boundary": 9400,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.21000000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 9500,
+      "pvalue": 0.0594059405940594,
+      "statistic": 0.185,
+      "calibration": false
+    },
+    {
+      "boundary": 9600,
+      "pvalue": 0.9108910891089109,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 9700,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.20499999999999996,
+      "calibration": false
+    },
+    {
+      "boundary": 9800,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.355,
+      "calibration": false
+    },
+    {
+      "boundary": 9900,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.24,
+      "calibration": false
+    },
+    {
+      "boundary": 10000,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.24,
+      "calibration": false
+    },
+    {
+      "boundary": 10100,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.32499999999999996,
+      "calibration": false
+    },
+    {
+      "boundary": 10200,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.18500000000000005,
+      "calibration": false
+    },
+    {
+      "boundary": 10300,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.24000000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 10400,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.21000000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 10500,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.235,
+      "calibration": false
+    },
+    {
+      "boundary": 10600,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.23000000000000004,
+      "calibration": false
+    },
+    {
+      "boundary": 10700,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.31,
+      "calibration": false
+    },
+    {
+      "boundary": 10800,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.335,
+      "calibration": false
+    },
+    {
+      "boundary": 10900,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.41000000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 11000,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.20500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 11100,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.28500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 11200,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.27999999999999997,
+      "calibration": false
+    },
+    {
+      "boundary": 11300,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.25,
+      "calibration": false
+    },
+    {
+      "boundary": 11400,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.3,
+      "calibration": false
+    },
+    {
+      "boundary": 11500,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.29,
+      "calibration": false
+    },
+    {
+      "boundary": 11600,
+      "pvalue": 0.7524752475247525,
+      "statistic": 0.135,
+      "calibration": false
+    },
+    {
+      "boundary": 11700,
+      "pvalue": 0.4752475247524752,
+      "statistic": 0.10000000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 11800,
+      "pvalue": 0.297029702970297,
+      "statistic": 0.1,
+      "calibration": false
+    },
+    {
+      "boundary": 11900,
+      "pvalue": 0.1782178217821782,
+      "statistic": 0.15500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 12000,
+      "pvalue": 0.8316831683168316,
+      "statistic": 0.11500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 12100,
+      "pvalue": 0.5742574257425742,
+      "statistic": 0.10999999999999999,
+      "calibration": false
+    },
+    {
+      "boundary": 12200,
+      "pvalue": 0.25742574257425743,
+      "statistic": 0.09500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 12300,
+      "pvalue": 0.7920792079207921,
+      "statistic": 0.11000000000000001,
+      "calibration": false
+    },
+    {
+      "boundary": 12400,
+      "pvalue": 0.594059405940594,
+      "statistic": 0.10999999999999999,
+      "calibration": false
+    },
+    {
+      "boundary": 12500,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.21500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 12600,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.235,
+      "calibration": false
+    },
+    {
+      "boundary": 12700,
+      "pvalue": 0.297029702970297,
+      "statistic": 0.16500000000000004,
+      "calibration": false
+    },
+    {
+      "boundary": 12800,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.225,
+      "calibration": false
+    },
+    {
+      "boundary": 12900,
+      "pvalue": 0.5148514851485149,
+      "statistic": 0.14500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 13000,
+      "pvalue": 0.4752475247524752,
+      "statistic": 0.145,
+      "calibration": false
+    },
+    {
+      "boundary": 13100,
+      "pvalue": 0.7722772277227723,
+      "statistic": 0.115,
+      "calibration": false
+    },
+    {
+      "boundary": 13200,
+      "pvalue": 0.1782178217821782,
+      "statistic": 0.16999999999999998,
+      "calibration": false
+    },
+    {
+      "boundary": 13300,
+      "pvalue": 0.31683168316831684,
+      "statistic": 0.15500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 13400,
+      "pvalue": 0.37623762376237624,
+      "statistic": 0.145,
+      "calibration": false
+    },
+    {
+      "boundary": 13500,
+      "pvalue": 0.7722772277227723,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 13600,
+      "pvalue": 0.3564356435643564,
+      "statistic": 0.155,
+      "calibration": false
+    },
+    {
+      "boundary": 13700,
+      "pvalue": 0.09900990099009901,
+      "statistic": 0.185,
+      "calibration": false
+    },
+    {
+      "boundary": 13800,
+      "pvalue": 0.6732673267326733,
+      "statistic": 0.12500000000000006,
+      "calibration": false
+    },
+    {
+      "boundary": 13900,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.25,
+      "calibration": false
+    },
+    {
+      "boundary": 14000,
+      "pvalue": 1.0,
+      "statistic": 0.125,
+      "calibration": false
+    },
+    {
+      "boundary": 14100,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.20500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 14200,
+      "pvalue": 0.37623762376237624,
+      "statistic": 0.15499999999999997,
+      "calibration": false
+    },
+    {
+      "boundary": 14300,
+      "pvalue": 0.4158415841584158,
+      "statistic": 0.105,
+      "calibration": false
+    },
+    {
+      "boundary": 14400,
+      "pvalue": 0.8118811881188119,
+      "statistic": 0.11500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 14500,
+      "pvalue": 0.6732673267326733,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 14600,
+      "pvalue": 0.0594059405940594,
+      "statistic": 0.185,
+      "calibration": false
+    },
+    {
+      "boundary": 14700,
+      "pvalue": 0.09900990099009901,
+      "statistic": 0.16499999999999998,
+      "calibration": false
+    },
+    {
+      "boundary": 14800,
+      "pvalue": 0.8712871287128713,
+      "statistic": 0.125,
+      "calibration": false
+    },
+    {
+      "boundary": 14900,
+      "pvalue": 0.25742574257425743,
+      "statistic": 0.15499999999999997,
+      "calibration": false
+    },
+    {
+      "boundary": 15000,
+      "pvalue": 0.9504950495049505,
+      "statistic": 0.11,
+      "calibration": false
+    },
+    {
+      "boundary": 15100,
+      "pvalue": 0.07920792079207921,
+      "statistic": 0.16000000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 15200,
+      "pvalue": 0.37623762376237624,
+      "statistic": 0.14,
+      "calibration": false
+    },
+    {
+      "boundary": 15300,
+      "pvalue": 0.07920792079207921,
+      "statistic": 0.18,
+      "calibration": false
+    },
+    {
+      "boundary": 15400,
+      "pvalue": 0.7920792079207921,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 15500,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.19,
+      "calibration": false
+    },
+    {
+      "boundary": 15600,
+      "pvalue": 0.07920792079207921,
+      "statistic": 0.18,
+      "calibration": false
+    },
+    {
+      "boundary": 15700,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.28,
+      "calibration": false
+    },
+    {
+      "boundary": 15800,
+      "pvalue": 0.19801980198019803,
+      "statistic": 0.08,
+      "calibration": false
+    },
+    {
+      "boundary": 15900,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.275,
+      "calibration": false
+    },
+    {
+      "boundary": 16000,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.19,
+      "calibration": false
+    },
+    {
+      "boundary": 16100,
+      "pvalue": 0.43564356435643564,
+      "statistic": 0.145,
+      "calibration": false
+    },
+    {
+      "boundary": 16200,
+      "pvalue": 0.25742574257425743,
+      "statistic": 0.155,
+      "calibration": false
+    },
+    {
+      "boundary": 16300,
+      "pvalue": 0.6336633663366337,
+      "statistic": 0.135,
+      "calibration": false
+    },
+    {
+      "boundary": 16400,
+      "pvalue": 0.1782178217821782,
+      "statistic": 0.15499999999999997,
+      "calibration": false
+    },
+    {
+      "boundary": 16500,
+      "pvalue": 0.15841584158415842,
+      "statistic": 0.08999999999999998,
+      "calibration": false
+    },
+    {
+      "boundary": 16600,
+      "pvalue": 0.43564356435643564,
+      "statistic": 0.135,
+      "calibration": false
+    },
+    {
+      "boundary": 16700,
+      "pvalue": 0.7920792079207921,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 16800,
+      "pvalue": 0.07920792079207921,
+      "statistic": 0.15999999999999998,
+      "calibration": false
+    },
+    {
+      "boundary": 16900,
+      "pvalue": 0.0594059405940594,
+      "statistic": 0.165,
+      "calibration": false
+    },
+    {
+      "boundary": 17000,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.23000000000000004,
+      "calibration": false
+    },
+    {
+      "boundary": 17100,
+      "pvalue": 0.039603960396039604,
+      "statistic": 0.2,
+      "calibration": false
+    },
+    {
+      "boundary": 17200,
+      "pvalue": 0.8316831683168316,
+      "statistic": 0.11000000000000001,
+      "calibration": false
+    },
+    {
+      "boundary": 17300,
+      "pvalue": 0.693069306930693,
+      "statistic": 0.135,
+      "calibration": false
+    },
+    {
+      "boundary": 17400,
+      "pvalue": 0.09900990099009901,
+      "statistic": 0.18500000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 17500,
+      "pvalue": 0.0594059405940594,
+      "statistic": 0.165,
+      "calibration": false
+    },
+    {
+      "boundary": 17600,
+      "pvalue": 0.31683168316831684,
+      "statistic": 0.15499999999999997,
+      "calibration": false
+    },
+    {
+      "boundary": 17700,
+      "pvalue": 0.19801980198019803,
+      "statistic": 0.15000000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 17800,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.235,
+      "calibration": false
+    },
+    {
+      "boundary": 17900,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.23,
+      "calibration": false
+    },
+    {
+      "boundary": 18000,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.22999999999999998,
+      "calibration": false
+    },
+    {
+      "boundary": 18100,
+      "pvalue": 0.13861386138613863,
+      "statistic": 0.16499999999999998,
+      "calibration": false
+    },
+    {
+      "boundary": 18200,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.295,
+      "calibration": false
+    },
+    {
+      "boundary": 18300,
+      "pvalue": 0.7920792079207921,
+      "statistic": 0.13,
+      "calibration": false
+    },
+    {
+      "boundary": 18400,
+      "pvalue": 0.37623762376237624,
+      "statistic": 0.15000000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 18500,
+      "pvalue": 0.15841584158415842,
+      "statistic": 0.17500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 18600,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.31,
+      "calibration": false
+    },
+    {
+      "boundary": 18700,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.305,
+      "calibration": false
+    },
+    {
+      "boundary": 18800,
+      "pvalue": 0.8316831683168316,
+      "statistic": 0.13000000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 18900,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.215,
+      "calibration": false
+    },
+    {
+      "boundary": 19000,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.26,
+      "calibration": false
+    },
+    {
+      "boundary": 19100,
+      "pvalue": 0.1782178217821782,
+      "statistic": 0.15499999999999997,
+      "calibration": false
+    },
+    {
+      "boundary": 19200,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.20500000000000002,
+      "calibration": false
+    },
+    {
+      "boundary": 19300,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.26,
+      "calibration": false
+    },
+    {
+      "boundary": 19400,
+      "pvalue": 1.0,
+      "statistic": 0.12499999999999997,
+      "calibration": false
+    },
+    {
+      "boundary": 19500,
+      "pvalue": 0.0594059405940594,
+      "statistic": 0.19000000000000003,
+      "calibration": false
+    },
+    {
+      "boundary": 19600,
+      "pvalue": 0.2376237623762376,
+      "statistic": 0.095,
+      "calibration": false
+    },
+    {
+      "boundary": 19700,
+      "pvalue": 0.019801980198019802,
+      "statistic": 0.20500000000000002,
+      "calibration": false
+    }
+  ],
+  "cp_s": [
+    87.135
+  ],
+  "alarms_s": [
+    88.128
+  ]
+}

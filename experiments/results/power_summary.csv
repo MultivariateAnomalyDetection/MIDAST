@@ -1,0 +1,13 @@
+version,method,rho,n,first,middle,alarm,r1,r2,r3,r4,r5
+original,TopologyTest,0.0,100,48,46,15,78,53,34,23,15
+original,TopologyTest,0.5,100,56,56,23,85,65,43,32,23
+original,KSTest,0.0,100,44,43,13,81,49,30,17,13
+original,KSTest,0.5,100,63,79,32,90,78,68,51,32
+revised,TopologyTest,0.0,100,3,4,0,20,3,1,0,0
+revised,TopologyTest,0.5,100,6,7,0,26,4,0,0,0
+revised,KSTest,0.0,100,5,4,0,18,2,1,0,0
+revised,KSTest,0.5,100,12,18,0,40,11,6,1,0
+original,TopologyTest,0.9,100,81,100,78,100,99,97,91,78
+original,KSTest,0.9,100,88,98,74,99,98,95,89,74
+revised,TopologyTest,0.9,100,16,87,0,95,72,46,8,0
+revised,KSTest,0.9,100,28,75,1,88,59,27,5,1

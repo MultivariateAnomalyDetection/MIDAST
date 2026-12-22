@@ -1,0 +1,20 @@
+test_online_and_offline_local_pvalues_agree (test_online.TestOfflineLocal.test_online_and_offline_local_pvalues_agree) ... ok
+test_sparse_pair_and_gap_with_exact_cutoff (test_online.TestOfflineLocal.test_sparse_pair_and_gap_with_exact_cutoff) ... ok
+test_alpha_changes_decision_for_the_same_local_partition (test_online.TestOnline.test_alpha_changes_decision_for_the_same_local_partition) ... ok
+test_dense_localisation_uses_only_available_data (test_online.TestOnline.test_dense_localisation_uses_only_available_data) ... ok
+test_invalid_parameters (test_online.TestOnline.test_invalid_parameters) ... ok
+test_miss_breaks_the_run (test_online.TestOnline.test_miss_breaks_the_run) ... ok
+test_restart_requires_two_fresh_windows (test_online.TestOnline.test_restart_requires_two_fresh_windows) ... ok
+test_exact_signed_and_tied_upper_tails (test_permutation.BlockPermutationTests.test_exact_signed_and_tied_upper_tails) ... ok
+test_monte_carlo_includes_observed_and_reproduces_draws (test_permutation.BlockPermutationTests.test_monte_carlo_includes_observed_and_reproduces_draws) ... ok
+test_rejects_invalid_slots_and_nonfinite_scores (test_permutation.BlockPermutationTests.test_rejects_invalid_slots_and_nonfinite_scores) ... ok
+test_whole_blocks_keep_rows_and_features_and_skip_gaps (test_permutation.BlockPermutationTests.test_whole_blocks_keep_rows_and_features_and_skip_gaps) ... ok
+test_batched_ks_matches_ndtest_including_axis_ties_and_duplicates (test_permutation.BuiltinScoreTests.test_batched_ks_matches_ndtest_including_axis_ties_and_duplicates) ... ok
+test_topology_rebuilds_grid_for_each_allocation (test_permutation.BuiltinScoreTests.test_topology_rebuilds_grid_for_each_allocation) ... ok
+test_nonfinite_input (test_reference.ReferenceTests.test_nonfinite_input) ... ok
+test_reference_pairs_have_the_requested_geometry (test_reference.ReferenceTests.test_reference_pairs_have_the_requested_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.145s
+
+OK

@@ -1,0 +1,11 @@
+case,method,mode,before,after,before_alarm,after_alarm,new_s,new_alarm_s
+corr,KSTest,offline,[],[],[],[],[],[]
+corr,KSTest,online,[],[],[],[],[],[]
+corr,TopologyTest,offline,[],[],[],[],[],[]
+corr,TopologyTest,online,[780],[],[919],[],[],[]
+motor,TopologyTest,offline,[7303],[7203],[],[],[86.145],[]
+motor,TopologyTest,online,[7400],[10900],[7599],[11099],[104.685],[105.687]
+sine,KSTest,offline,"[480, 740]",[],[],[],[],[]
+sine,KSTest,online,"[350, 580]",[],"[459, 679]",[],[],[]
+sine,TopologyTest,offline,[460],[],[],[],[],[]
+sine,TopologyTest,online,"[450, 660]",[],"[549, 769]",[],[],[]

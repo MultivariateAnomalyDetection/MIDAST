@@ -1,0 +1,28 @@
+{
+  "case": "sine",
+  "method": "TopologyTest",
+  "mode": "online",
+  "cp": [
+    450,
+    660
+  ],
+  "alarms": [
+    549,
+    769
+  ],
+  "elapsed_s": 3.3276873670001805,
+  "settings": {
+    "window_size": 100,
+    "shift": 10,
+    "alpha": 0.1,
+    "persistence_r": 3,
+    "bn": 50,
+    "intra_window_step": 1,
+    "gap": 0,
+    "max_no_changes": null,
+    "loops": 50,
+    "seed": 20261220,
+    "curve_type": "betti_fast",
+    "fast_or_accurate": "fast"
+  }
+}

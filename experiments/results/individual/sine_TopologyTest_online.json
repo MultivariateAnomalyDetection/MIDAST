@@ -1,0 +1,495 @@
+{
+  "case": "sine",
+  "method": "TopologyTest",
+  "mode": "online",
+  "cp": [
+    460
+  ],
+  "alarms": [
+    569
+  ],
+  "elapsed_s": 19.55753677499888,
+  "settings": {
+    "window_size": 100,
+    "shift": 10,
+    "alpha": 0.1,
+    "persistence_r": 3,
+    "intra_window_step": 1,
+    "gap": 0,
+    "block_size": 1,
+    "rng": 20261220,
+    "permutation_mode": "monte_carlo",
+    "n_permutations": 199,
+    "curve_type": "betti_fast"
+  },
+  "trace": [
+    {
+      "boundary": 200,
+      "last": 299,
+      "statistic": 0.18,
+      "pvalue": 0.59,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 210,
+      "last": 309,
+      "statistic": 0.11,
+      "pvalue": 0.995,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 220,
+      "last": 319,
+      "statistic": 0.14,
+      "pvalue": 0.945,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 230,
+      "last": 329,
+      "statistic": 0.15999999999999998,
+      "pvalue": 0.74,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 240,
+      "last": 339,
+      "statistic": 0.13999999999999996,
+      "pvalue": 0.955,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 250,
+      "last": 349,
+      "statistic": 0.13999999999999999,
+      "pvalue": 0.945,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 260,
+      "last": 359,
+      "statistic": 0.13000000000000006,
+      "pvalue": 0.975,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 270,
+      "last": 369,
+      "statistic": 0.1600000000000001,
+      "pvalue": 0.82,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 280,
+      "last": 379,
+      "statistic": 0.18,
+      "pvalue": 0.59,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 290,
+      "last": 389,
+      "statistic": 0.16999999999999998,
+      "pvalue": 0.635,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 300,
+      "last": 399,
+      "statistic": 0.12,
+      "pvalue": 0.99,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 310,
+      "last": 409,
+      "statistic": 0.13000000000000006,
+      "pvalue": 0.97,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 320,
+      "last": 419,
+      "statistic": 0.14,
+      "pvalue": 0.945,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 330,
+      "last": 429,
+      "statistic": 0.19000000000000006,
+      "pvalue": 0.48,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 340,
+      "last": 439,
+      "statistic": 0.16,
+      "pvalue": 0.795,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 350,
+      "last": 449,
+      "statistic": 0.18,
+      "pvalue": 0.675,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 360,
+      "last": 459,
+      "statistic": 0.14000000000000007,
+      "pvalue": 0.94,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 370,
+      "last": 469,
+      "statistic": 0.15,
+      "pvalue": 0.875,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 380,
+      "last": 479,
+      "statistic": 0.18000000000000005,
+      "pvalue": 0.645,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 390,
+      "last": 489,
+      "statistic": 0.16999999999999998,
+      "pvalue": 0.735,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 400,
+      "last": 499,
+      "statistic": 0.14999999999999997,
+      "pvalue": 0.93,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 410,
+      "last": 509,
+      "statistic": 0.12,
+      "pvalue": 0.98,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 420,
+      "last": 519,
+      "statistic": 0.14,
+      "pvalue": 0.93,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 430,
+      "last": 529,
+      "statistic": 0.25,
+      "pvalue": 0.06,
+      "hit": true,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 440,
+      "last": 539,
+      "statistic": 0.24000000000000005,
+      "pvalue": 0.125,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 450,
+      "last": 549,
+      "statistic": 0.2700000000000001,
+      "pvalue": 0.04,
+      "hit": true,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 460,
+      "last": 559,
+      "statistic": 0.29000000000000004,
+      "pvalue": 0.02,
+      "hit": true,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 470,
+      "last": 569,
+      "statistic": 0.28,
+      "pvalue": 0.045,
+      "hit": true,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 670,
+      "last": 769,
+      "statistic": 0.25,
+      "pvalue": 0.095,
+      "hit": true,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 680,
+      "last": 779,
+      "statistic": 0.23000000000000004,
+      "pvalue": 0.19,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 690,
+      "last": 789,
+      "statistic": 0.19,
+      "pvalue": 0.425,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 700,
+      "last": 799,
+      "statistic": 0.25,
+      "pvalue": 0.075,
+      "hit": true,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 710,
+      "last": 809,
+      "statistic": 0.2,
+      "pvalue": 0.305,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 720,
+      "last": 819,
+      "statistic": 0.15999999999999998,
+      "pvalue": 0.715,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 730,
+      "last": 829,
+      "statistic": 0.15999999999999998,
+      "pvalue": 0.795,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 740,
+      "last": 839,
+      "statistic": 0.21000000000000002,
+      "pvalue": 0.23,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 750,
+      "last": 849,
+      "statistic": 0.19,
+      "pvalue": 0.45,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 760,
+      "last": 859,
+      "statistic": 0.22999999999999998,
+      "pvalue": 0.18,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 770,
+      "last": 869,
+      "statistic": 0.15000000000000002,
+      "pvalue": 0.87,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 780,
+      "last": 879,
+      "statistic": 0.10999999999999999,
+      "pvalue": 1.0,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 790,
+      "last": 889,
+      "statistic": 0.14,
+      "pvalue": 0.955,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 800,
+      "last": 899,
+      "statistic": 0.15000000000000002,
+      "pvalue": 0.885,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 810,
+      "last": 909,
+      "statistic": 0.19000000000000003,
+      "pvalue": 0.51,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 820,
+      "last": 919,
+      "statistic": 0.13999999999999996,
+      "pvalue": 0.955,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 830,
+      "last": 929,
+      "statistic": 0.1800000000000001,
+      "pvalue": 0.565,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 840,
+      "last": 939,
+      "statistic": 0.19,
+      "pvalue": 0.55,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 850,
+      "last": 949,
+      "statistic": 0.16999999999999998,
+      "pvalue": 0.665,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 860,
+      "last": 959,
+      "statistic": 0.16,
+      "pvalue": 0.805,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 870,
+      "last": 969,
+      "statistic": 0.18,
+      "pvalue": 0.535,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 880,
+      "last": 979,
+      "statistic": 0.1700000000000001,
+      "pvalue": 0.65,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 890,
+      "last": 989,
+      "statistic": 0.18,
+      "pvalue": 0.62,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    },
+    {
+      "boundary": 900,
+      "last": 999,
+      "statistic": 0.14,
+      "pvalue": 0.88,
+      "hit": false,
+      "allocations": 200,
+      "exact": false
+    }
+  ]
+}
