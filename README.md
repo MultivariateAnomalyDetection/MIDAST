@@ -1,117 +1,252 @@
-# Welcome to MIDAST - `M`ult`I`dimensional `DA`ta `S`egmentation based on `T`wo-sample test 
+# topotest_in_midast
 
-## Introduction
-This repository implements MIDAST that is a novel approach for segmenting multivariate data efficiently. It enhances accuracy and interpretability by leveraging two-sample statistical tests for equality of distribution. The core of MIDAST is available in src/multivariate_statistical_test_method.py. The repository contain also additional files necessary to test baseline methods (e.g., e-Divisive used in utils/cp_detection_R.py) and make simulations (all files with suffix `_simulations.py` from src/).
+This repository integrates topological data analysis (TDA) tools from the `topotests` library into the MIDAST change-point detection framework.
 
-![idea3 (1)](https://github.com/user-attachments/assets/12f190f4-4030-43ec-8c0c-b2cebbb14720)
-
-
-## Features
-- Efficient segmentation of high-dimensional data
-- Handles both linear and non-linear relationships
-- Scalable to large datasets
-- Easy integration with existing workflows
+---
 
 ## Installation
-Ensure you have >= Python 3.8 installed. Install dependencies using:
+
+The repository supports Python 3.10–3.12. From the repository root, create and
+activate the virtual environment, then install the project and the dependencies
+used by MIDAST and the benchmark notebooks:
 
 ```bash
-pip install -r requirements.txt
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+
+uv pip install -e . -e topotests \
+  -r MIDAST/requirements.txt \
+  -r topotests/requirements.txt \
+  -r data/real/human_activity_segmentation_challenge/requirements.txt \
+  -r data/real/time-series-segmentation-benchmark/requirements.txt
 ```
 
-### Environment Configuration
+The benchmark requirements use `aeon>=1.7.0`. The older `aeon==0.1.0rc0`
+requires `numpy<1.25` and is incompatible with the current project
+dependencies. The R-backed MIDAST tests additionally require R; without R,
+`rpy2` can be installed in ABI mode with `RPY2_CFFI_MODE=ABI`, but R-backed
+tests will remain unavailable.
 
-In the root directory of the repository, duplicate the `.env.sample` file and rename the copy to `.env` (remove the `.sample` suffix).  
-This setup ensures that sensitive credential files are not tracked by version control and are not accidentally committed to the repository.  
-The `.env.sample` file contains example values to guide you in setting up your own environment variables.
+Check the installation with:
 
+```bash
+python -m pip check
+```
 
-## Usage
-The examples of using is given in `examples/test.py`. Minimal working example is as follows:
+---
+
+## Notebook: `Test_single_traj.ipynb`
+
+The notebook demonstrates end-to-end change-point detection on a single simulated trajectory. Below are the key functions and classes used.
+
+---
+
+### Data generation
+
+#### `SubGaussianTrajectory`
+*Module: `MIDAST/src/sub_gaussian_simulations.py`*
+
+Generates bivariate sub-Gaussian trajectories with a structural break in the correlation structure.
 
 ```python
-from utils.stblrnd import sub_gaussian_vect_with_corr_change_v2
-from src.multivariate_statistical_test_method import ChangeDetector
-import pandas as pd
+instance = SubGaussianTrajectory()
+instance.set_setup(setup)
+df = instance.single_trial(experiment_id="1", n=1000, n_star=300, save_dir="NEW")
+```
 
-# set sample details
-n = 1000 # number of observations
-n_star = 500 # change point
-d = 2 # dimenson
+| Parameter | Description |
+|-----------|-------------|
+| `setup` | Dict keyed by `experiment_id`. Each entry contains `alpha1`, `alpha2` (stability indices), `rho_before`, `rho_after` (correlations). |
+| `n` | Total number of observations. |
+| `n_star` | Change-point index — correlation changes at this position. |
+| `save_dir` | Directory where the CSV is saved. |
 
-# set parameters of the sub-gaussian vector (taken as example data)
-par_alpha = par_alpha2 = 1.5
-rho_before = -0.9
-rho_after = 0.5
+Returns a `pd.DataFrame` with columns `x` and `y`.
 
-# genarate data
-vect = sub_gaussian_vect_with_corr_change_v2(alpha=par_alpha, d=d, n=n, n_star=n_star, 
-                                    rho_before=rho_before, rho_after=rho_after, alpha2=par_alpha2)
-df = pd.DataFrame(vect).rename(columns={0: "x", 1: "y"}).reset_index()
+---
 
-# set parameters of the MIDAST
-test_name = "KSTest"
-window_size = 200
-shift = 10
-n_bkps = 1
-shift_group = 10
+#### `varmax_simulations`
+*Module: `MIDAST/src/varmax_simulations.py`*
 
-# initialize ChangeDetector
-change_detector_instance = ChangeDetector(test_name=test_name)
+Simulates a *d*-dimensional VARMAX(*p*, *q*) series with an optional mean shift at a given index.
 
-# find change points
-results_df = change_detector_instance.fit(
-    df=df, window_size=window_size, shift=shift)
+```python
+df2 = varmax_simulations(
+    N=1000, d=2, n_star=500,
+    AR_params=np.array([[0.5, 0.1], [0.2, 0.3]]),
+    mean_shift=np.array([0, 1]),
+    seed=42,
+)
+```
 
-change_points = change_detector_instance.analyze_results(
-    results_df=results_df, alpha=alpha, max_no_changes=n_bkps, shift_group=shift_group,
+| Parameter | Description |
+|-----------|-------------|
+| `N` | Total number of observations. |
+| `d` | Dimensionality of the series. |
+| `n_star` | Change-point index (0-based); mean shift is applied from this point onward. |
+| `AR_params` | AR coefficient matrices, shape `(p, d, d)` or `(d, d)` for *p* = 1. `None` = no AR component. |
+| `MA_params` | MA coefficient matrices, shape `(q, d, d)` or `(d, d)` for *q* = 1. `None` = no MA component. |
+| `sigma` | Innovation covariance `(d, d)`. `None` defaults to identity. |
+| `mean_shift` | Scalar or array of length *d* added for *t* ≥ `n_star`. |
+| `seed` | Random seed. |
+
+Returns `np.ndarray` of shape `(N, d)`.
+
+---
+
+### Topological curves
+
+#### `compute_betti_curve_alpha`
+*Module: `topotests/topotest/betti_curve.py`*
+
+Computes Betti curves (β₀ and β₁ as functions of the filtration radius) using an **Alpha Complex**.
+
+```python
+filtration_values, betti_curves = compute_betti_curve_alpha(points, max_homology_dim=1)
+```
+
+- `filtration_values` — sorted filtration parameter values at which Betti numbers change.
+- `betti_curves` — list of arrays, one per homology dimension.
+
+#### `compute_betti_curve_alpha_fast`
+*Module: `topotests/topotest/betti_curve.py`*
+
+Faster variant of `compute_betti_curve_alpha` producing identical results. Recommended when computing many curves inside a sliding window.
+
+```python
+filt, curves = compute_betti_curve_alpha_fast(points)
+```
+
+---
+
+### Change-point detection
+
+#### `ChangeDetector`
+*Module: `MIDAST/src/multivariate_statistical_test_method.py`*
+
+Sliding-window change-point detector. Applies a two-sample statistical test between adjacent windows and accumulates evidence of a structural break.
+
+```python
+detector = ChangeDetector(test_name="TopologyTest", mode="enhanced")
+
+results_df = detector.fit(
+    df=data,
+    window_size=200,
+    shift=10,
+    curve_type="betti_fast",   # or "ecc"
+    intra_window_step=2,       # q
+    gap=10,                    # ℓ
 )
 
+results = detector.analyze_results(
+    results_df=results_df,
+    alpha=0.05,
+    max_no_changes=1,
+    persistence_r=3,
+)
 ```
 
+**Constructor parameters**
 
+| Parameter | Description |
+|-----------|-------------|
+| `test_name` | Two-sample test: `"KSTest"`, `"TopologyTest"`, `"MMDTest"`, `"KernelDensitiesTest"`, `"CramerTest"`, `"CopulaTest"`, or `"custom"`. |
+| `mode` | `"legacy"` (default) — backward-compatible; `"enhanced"` — sparse sampling and gap support; `"enhanced_faster"` — delegates to `OnlineChangeDetector`. |
+
+**`fit()` parameters**
+
+| Parameter | Description |
+|-----------|-------------|
+| `df` | Input data as `np.ndarray` or `pd.DataFrame`. |
+| `window_size` | Size *m* of each comparison window. |
+| `shift` | Step Δ between consecutive window positions. |
+| `intra_window_step` | *q* — sparse sampling step within a window (enhanced only, default 1). |
+| `gap` | *ℓ* — gap between the two compared windows (enhanced only, default 0). |
+| `use_empirical_pvalue` | Use calibrated empirical p-values instead of asymptotic ones. |
+| `curve_type` | Topological summary for `TopologyTest`: `"ecc"` or `"betti_fast"`. |
+
+**`analyze_results()` parameters**
+
+| Parameter | Description |
+|-----------|-------------|
+| `results_df` | DataFrame returned by `fit()`. |
+| `alpha` | Significance level. |
+| `max_no_changes` | Maximum number of change points to report. |
+| `persistence_r` | *r* — require *r* consecutive rejections before declaring a change point (reduces false positives). |
+
+Returns a list of detected change-point indices.
+
+To use a user-defined two-sample test, set `test_name="custom"` and pass a
+callable as `custom_test` when constructing the detector. The callable must
+accept `(values1, values2, **kwargs)` and return `(pvalue, statistic)`.
+Keyword arguments supplied to `fit()`, `calibrate()`, or online `fit()` are
+forwarded to it. A mapping with `pvalue` and `statistic` keys, or an object
+with matching attributes, is also accepted.
 
 ---
 
-## Parameters & Configuration
-- test_name -- name of the two-sample statistical test to use,
-- window_size -- corresponds to the length of the samples taken for two-sample test for equality of multivariate distribution,
-- shift -- is set to reduce the set of possible change point indexes. It causes the algorithm to take all s observations for testing; predicted change points can only be a multiple of shift.
-- alpha -- the significance level below which we reject the null hypothesis in testing the equality of multivariate distributions,
-- shift_group (k) -- determines if detected change points belong to the same group. Two consecutive change points i, j belong to the same group if |i-j|<k. 
-- n_bkps -- number of change points. It's optional parameter that describes the expected maximum number of change points. If it is None, then the algorithm returns all points for which the tests for equality of distribution rejected the null hypothesis (sorted from the most probable to the less probable).
-- max_pvalues_for_grouping (optional) - maximum number of p-values to consider for grouping.
-- bn (optional) -- Number of bootstrap samples (necessary for some of two-sample tests),
-- based_on - criterion for selecting change points, either "statistic" or "pvalue". Default is "statistic".
-- other parameters (**kwargs) can be connected with selected test_name (e.g., for `CramerTest` we can additionaly select kernel. For more details, see source code).
+#### `OnlineChangeDetector`
+*Module: `MIDAST/src/multivariate_statistical_test_method.py`*
 
-The `test_name` for tests used by MIDAST available in the current version are as follows:
-- `KSTest` (from https://github.com/syrte/ndtest for d=2, and from https://github.com/o-laurent/multivariate-ks-test for d>2),
-- `KSTest_DKW` (from https://github.com/o-laurent/multivariate-ks-test for all dimensions d),
-- `TopologyTest` (from https://github.com/dioscuri-tda/topotests)
-- `KernelDensitiesTest` (from https://www.rdocumentation.org/packages/np/versions/0.60-18/topics/npdeneqtest)
-- `MMDTest` (from https://rdrr.io/cran/maotai/src/R/mmd2test.R)
-- `CramerTest` (documentation: https://cran.r-project.org/web//packages//cramer/cramer.pdf)
-- `CopulaTest` (from: https://www.rdocumentation.org/packages/TwoCop/versions/1.0/topics/TwoCop)
+Used internally when `mode="enhanced_faster"`. Provides a faster online scan that trades off some flexibility for speed.
 
-Only `KSTest` and `TopologyTest` are implemented in pure Python. The remaining tests are implemented in R and they require to set `USE_R_TESTS` as True and provide `R_PATH` in the `.env` file. If you would like to use only Python packages, set `USE_R_TESTS` as False.
+```python
+results = change_point_detection(
+    df=df.values,
+    method="TopologyTest",
+    n_bkps=1,
+    window_size=200,
+    shift=10,
+    alpha=0.05,
+    mode="enhanced_faster",
+    persistence_r=3,
+    fast_or_accurate="accurate",
+)
+```
 
-
-Guidelines for parameterization can be found in the paper: <TBU>.
+| Parameter | Description |
+|-----------|-------------|
+| `persistence_r` | Consecutive rejections required. |
+| `fast_or_accurate` | `"fast"` — quick CP location heuristic; `"accurate"` — refined CP location. |
 
 ---
 
-# Reference
+#### `change_point_detection` (notebook helper)
+*Defined in `Test_single_traj.ipynb`*
 
-If you find this code useful, you may cite the following paper:
+Convenience wrapper around `ChangeDetector` and `OnlineChangeDetector` that dispatches to the correct backend based on `method` and `mode`.
 
-```latex
-@article{identifying2026,
-  title={Identifying the temporal distribution structure in multivariate data for time-series segmentation based on two-sample test},
-  author={Witulska, Justyna and Hendler, Marta and Kasprowicz, Magdalena and Czosnyka, Marek and Jab{\l}o{\'n}ski, Ireneusz and Wy{\l}oma{\'n}ska, Agnieszka},
-  journal={Information Fusion},
-  pages={103445},
-  year={2026},
-  publisher={Elsevier}
-}
+```python
+results = change_point_detection(
+    df=df.values,
+    method="KSTest",       # or "TopologyTest", "MMDTest", etc.
+    n_bkps=1,
+    window_size=200,
+    shift=10,
+    alpha=0.05,
+    mode="enhanced",       # "legacy", "enhanced", "enhanced_faster"
+    intra_window_step=2,
+    gap=10,
+    persistence_r=3,
+)
 ```
+
+Returns a list of detected change-point indices (empty list if none detected).
+
+---
+
+### Configuration
+
+Global constants defined in the notebook control all experiments:
+
+| Constant | Default | Description |
+|----------|---------|-------------|
+| `WINDOW_SIZE` | 200 | Sliding window size *m*. |
+| `N_BKPS` | 1 | Expected number of change points. |
+| `ALPHA` | 0.05 | Significance level. |
+| `N_LIST` | `[1000]` | Trajectory lengths to test. |
+| `MODE` | `"enhanced"` | Detection mode. |
+| `INTRA_WINDOW_STEP` | 2 | Sparse sampling step *q* (enhanced mode). |
+| `GAP` | 10 | Gap *ℓ* between windows (enhanced mode). |
+| `PERSISTENCE_R` | 3 | Required consecutive rejections *r*. |
+| `CALIBRATION_DATA` | `None` | Optional stable-regime data for empirical p-value calibration. |

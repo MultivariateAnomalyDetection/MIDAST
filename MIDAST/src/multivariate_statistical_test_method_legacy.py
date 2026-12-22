@@ -6,6 +6,7 @@ import os
 import sys
 
 sys.path.append("../")
+sys.path.append("../../topotest/topotest")
 from typing import Union
 
 import numpy as np
@@ -76,8 +77,8 @@ class ChangeDetector:
                     stat, _, _, pvalue = ks_2samp(x_val=values1, y_val=values2, alpha=0.05)  # alpha=self.alpha)
                     result = [pvalue, stat]
             elif self.test_name == "TopologyTest":
-                res = TopoTestTwosample(X1=values1, X2=values2)
-                result = [res.pvalue, res.statistic]
+                res = TopoTestTwosample(X1=values1, X2=values2, **kwargs)
+                result = [res.pvalue, res.observed_distance]
             elif self.test_name == "KernelDensitiesTest":
                 if USE_R_TEST:
                     test_instance = KernelDensitiesTest(
@@ -229,9 +230,9 @@ class ChangeDetector:
                 for item in cp_values:
                     group_name, pmin = item
                     cp_id.append(
-                        np.round(
+                        int(np.round(
                             np.median(results_df[(results_df.group == group_name) & (results_df.pvalue == pmin)].index)
-                        )
+                        ))
                     )
             elif based_on == "statistic":
                 cp_values = results_df.groupby(by="group")["statistic"].max().reset_index().values
@@ -239,11 +240,11 @@ class ChangeDetector:
                 for item in cp_values:
                     group_name, stat_max = item
                     cp_id.append(
-                        np.round(
+                        int(np.round(
                             np.median(
                                 results_df[(results_df.group == group_name) & (results_df.statistic == stat_max)].index
                             )
-                        )
+                        ))
                     )
 
             else:
