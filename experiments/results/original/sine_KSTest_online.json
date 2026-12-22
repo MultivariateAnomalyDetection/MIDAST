@@ -1,0 +1,25 @@
+{
+  "case": "sine",
+  "method": "KSTest",
+  "mode": "online",
+  "cp": [
+    350,
+    580
+  ],
+  "alarms": [
+    459,
+    679
+  ],
+  "elapsed_s": 0.16502301199943759,
+  "settings": {
+    "window_size": 100,
+    "shift": 10,
+    "alpha": 0.1,
+    "persistence_r": 3,
+    "bn": 50,
+    "intra_window_step": 1,
+    "gap": 0,
+    "max_no_changes": null,
+    "fast_or_accurate": "fast"
+  }
+}

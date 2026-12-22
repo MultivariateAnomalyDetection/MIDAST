@@ -1,0 +1,660 @@
+{
+  "case": "sine",
+  "method": "KSTest",
+  "mode": "online",
+  "cp": [],
+  "alarms": [],
+  "elapsed_s": 0.25440017800065107,
+  "settings": {
+    "window_size": 100,
+    "shift": 10,
+    "alpha": 0.1,
+    "persistence_r": 3,
+    "intra_window_step": 1,
+    "gap": 0,
+    "block_size": 20,
+    "rng": 20261220,
+    "permutation_mode": "exact"
+  },
+  "trace": [
+    {
+      "boundary": 200,
+      "last": 299,
+      "statistic": 0.13000000000000003,
+      "pvalue": 0.7857142857142857,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 210,
+      "last": 309,
+      "statistic": 0.22499999999999998,
+      "pvalue": 0.5555555555555556,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 220,
+      "last": 319,
+      "statistic": 0.11500000000000002,
+      "pvalue": 0.8968253968253969,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 230,
+      "last": 329,
+      "statistic": 0.195,
+      "pvalue": 0.8492063492063492,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 240,
+      "last": 339,
+      "statistic": 0.10500000000000001,
+      "pvalue": 0.9285714285714286,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 250,
+      "last": 349,
+      "statistic": 0.23000000000000007,
+      "pvalue": 0.5714285714285714,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 260,
+      "last": 359,
+      "statistic": 0.09000000000000002,
+      "pvalue": 0.9761904761904762,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 270,
+      "last": 369,
+      "statistic": 0.22000000000000008,
+      "pvalue": 0.6190476190476191,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 280,
+      "last": 379,
+      "statistic": 0.12,
+      "pvalue": 0.8809523809523809,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 290,
+      "last": 389,
+      "statistic": 0.19,
+      "pvalue": 0.7301587301587301,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 300,
+      "last": 399,
+      "statistic": 0.12500000000000003,
+      "pvalue": 0.8174603174603174,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 310,
+      "last": 409,
+      "statistic": 0.22000000000000003,
+      "pvalue": 0.5238095238095238,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 320,
+      "last": 419,
+      "statistic": 0.17,
+      "pvalue": 0.5634920634920635,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 330,
+      "last": 429,
+      "statistic": 0.15499999999999997,
+      "pvalue": 0.8253968253968254,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 340,
+      "last": 439,
+      "statistic": 0.19000000000000006,
+      "pvalue": 0.5238095238095238,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 350,
+      "last": 449,
+      "statistic": 0.22499999999999992,
+      "pvalue": 0.42857142857142855,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 360,
+      "last": 459,
+      "statistic": 0.19000000000000003,
+      "pvalue": 0.5634920634920635,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 370,
+      "last": 469,
+      "statistic": 0.15999999999999998,
+      "pvalue": 0.6904761904761905,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 380,
+      "last": 479,
+      "statistic": 0.19000000000000006,
+      "pvalue": 0.5714285714285714,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 390,
+      "last": 489,
+      "statistic": 0.13500000000000006,
+      "pvalue": 0.8174603174603174,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 400,
+      "last": 499,
+      "statistic": 0.19499999999999998,
+      "pvalue": 0.6111111111111112,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 410,
+      "last": 509,
+      "statistic": 0.16000000000000003,
+      "pvalue": 0.5634920634920635,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 420,
+      "last": 519,
+      "statistic": 0.255,
+      "pvalue": 0.5158730158730159,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 430,
+      "last": 529,
+      "statistic": 0.185,
+      "pvalue": 0.746031746031746,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 440,
+      "last": 539,
+      "statistic": 0.255,
+      "pvalue": 0.5634920634920635,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 450,
+      "last": 549,
+      "statistic": 0.215,
+      "pvalue": 0.6190476190476191,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 460,
+      "last": 559,
+      "statistic": 0.31999999999999995,
+      "pvalue": 0.30952380952380953,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 470,
+      "last": 569,
+      "statistic": 0.23500000000000001,
+      "pvalue": 0.4126984126984127,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 480,
+      "last": 579,
+      "statistic": 0.37,
+      "pvalue": 0.23809523809523808,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 490,
+      "last": 589,
+      "statistic": 0.21,
+      "pvalue": 0.6666666666666666,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 500,
+      "last": 599,
+      "statistic": 0.35000000000000003,
+      "pvalue": 0.25396825396825395,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 510,
+      "last": 609,
+      "statistic": 0.265,
+      "pvalue": 0.38095238095238093,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 520,
+      "last": 619,
+      "statistic": 0.305,
+      "pvalue": 0.3492063492063492,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 530,
+      "last": 629,
+      "statistic": 0.29500000000000004,
+      "pvalue": 0.2698412698412698,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 540,
+      "last": 639,
+      "statistic": 0.235,
+      "pvalue": 0.7698412698412699,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 550,
+      "last": 649,
+      "statistic": 0.185,
+      "pvalue": 0.6984126984126984,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 560,
+      "last": 659,
+      "statistic": 0.23500000000000004,
+      "pvalue": 0.6984126984126984,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 570,
+      "last": 669,
+      "statistic": 0.22999999999999998,
+      "pvalue": 0.6587301587301587,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 580,
+      "last": 679,
+      "statistic": 0.23999999999999982,
+      "pvalue": 0.5873015873015873,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 590,
+      "last": 689,
+      "statistic": 0.14500000000000005,
+      "pvalue": 0.9761904761904762,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 600,
+      "last": 699,
+      "statistic": 0.225,
+      "pvalue": 0.5952380952380952,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 610,
+      "last": 709,
+      "statistic": 0.18500000000000003,
+      "pvalue": 0.9841269841269841,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 620,
+      "last": 719,
+      "statistic": 0.18000000000000005,
+      "pvalue": 0.9523809523809523,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 630,
+      "last": 729,
+      "statistic": 0.23999999999999996,
+      "pvalue": 0.48412698412698413,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 640,
+      "last": 739,
+      "statistic": 0.2,
+      "pvalue": 0.8412698412698413,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 650,
+      "last": 749,
+      "statistic": 0.19500000000000003,
+      "pvalue": 0.8809523809523809,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 660,
+      "last": 759,
+      "statistic": 0.17500000000000002,
+      "pvalue": 0.9761904761904762,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 670,
+      "last": 769,
+      "statistic": 0.185,
+      "pvalue": 0.873015873015873,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 680,
+      "last": 779,
+      "statistic": 0.22500000000000003,
+      "pvalue": 0.6190476190476191,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 690,
+      "last": 789,
+      "statistic": 0.18,
+      "pvalue": 0.873015873015873,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 700,
+      "last": 799,
+      "statistic": 0.19500000000000003,
+      "pvalue": 0.8650793650793651,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 710,
+      "last": 809,
+      "statistic": 0.21000000000000002,
+      "pvalue": 0.8095238095238095,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 720,
+      "last": 819,
+      "statistic": 0.1949999999999999,
+      "pvalue": 0.9206349206349206,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 730,
+      "last": 829,
+      "statistic": 0.23500000000000001,
+      "pvalue": 0.5476190476190477,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 740,
+      "last": 839,
+      "statistic": 0.23500000000000001,
+      "pvalue": 0.626984126984127,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 750,
+      "last": 849,
+      "statistic": 0.20500000000000002,
+      "pvalue": 0.8571428571428571,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 760,
+      "last": 859,
+      "statistic": 0.19500000000000003,
+      "pvalue": 0.9285714285714286,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 770,
+      "last": 869,
+      "statistic": 0.21499999999999997,
+      "pvalue": 0.8253968253968254,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 780,
+      "last": 879,
+      "statistic": 0.21,
+      "pvalue": 0.8253968253968254,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 790,
+      "last": 889,
+      "statistic": 0.18999999999999997,
+      "pvalue": 0.9603174603174603,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 800,
+      "last": 899,
+      "statistic": 0.16999999999999996,
+      "pvalue": 0.9603174603174603,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 810,
+      "last": 909,
+      "statistic": 0.22000000000000003,
+      "pvalue": 0.7380952380952381,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 820,
+      "last": 919,
+      "statistic": 0.19500000000000006,
+      "pvalue": 0.9126984126984127,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 830,
+      "last": 929,
+      "statistic": 0.20999999999999996,
+      "pvalue": 0.8333333333333334,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 840,
+      "last": 939,
+      "statistic": 0.22499999999999998,
+      "pvalue": 0.6984126984126984,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 850,
+      "last": 949,
+      "statistic": 0.17500000000000004,
+      "pvalue": 0.9444444444444444,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 860,
+      "last": 959,
+      "statistic": 0.18000000000000005,
+      "pvalue": 0.9523809523809523,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 870,
+      "last": 969,
+      "statistic": 0.23,
+      "pvalue": 0.6587301587301587,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 880,
+      "last": 979,
+      "statistic": 0.23500000000000004,
+      "pvalue": 0.6746031746031746,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 890,
+      "last": 989,
+      "statistic": 0.15500000000000003,
+      "pvalue": 1.0,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 900,
+      "last": 999,
+      "statistic": 0.19999999999999996,
+      "pvalue": 0.8809523809523809,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    }
+  ]
+}

@@ -1,0 +1,1751 @@
+{
+  "case": "motor",
+  "method": "TopologyTest",
+  "mode": "online",
+  "cp": [
+    10900
+  ],
+  "alarms": [
+    11099
+  ],
+  "elapsed_s": 187.7828766929997,
+  "settings": {
+    "window_size": 200,
+    "shift": 100,
+    "alpha": 0.1,
+    "persistence_r": 3,
+    "intra_window_step": 1,
+    "gap": 0,
+    "block_size": 40,
+    "rng": 20261220,
+    "permutation_mode": "exact",
+    "curve_type": "betti_fast"
+  },
+  "trace": [
+    {
+      "boundary": 400,
+      "last": 599,
+      "statistic": 0.12499999999999999,
+      "pvalue": 0.5396825396825397,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 500,
+      "last": 699,
+      "statistic": 0.075,
+      "pvalue": 0.9920634920634921,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 600,
+      "last": 799,
+      "statistic": 0.11500000000000002,
+      "pvalue": 0.5396825396825397,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 700,
+      "last": 899,
+      "statistic": 0.105,
+      "pvalue": 0.746031746031746,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 800,
+      "last": 999,
+      "statistic": 0.15,
+      "pvalue": 0.31746031746031744,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 900,
+      "last": 1099,
+      "statistic": 0.125,
+      "pvalue": 0.6746031746031746,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 1000,
+      "last": 1199,
+      "statistic": 0.13999999999999999,
+      "pvalue": 0.5079365079365079,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 1100,
+      "last": 1299,
+      "statistic": 0.12,
+      "pvalue": 0.6666666666666666,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 1200,
+      "last": 1399,
+      "statistic": 0.14500000000000002,
+      "pvalue": 0.38095238095238093,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 1300,
+      "last": 1499,
+      "statistic": 0.14500000000000002,
+      "pvalue": 0.31746031746031744,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 1400,
+      "last": 1599,
+      "statistic": 0.12000000000000001,
+      "pvalue": 0.6666666666666666,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 1500,
+      "last": 1699,
+      "statistic": 0.13,
+      "pvalue": 0.6031746031746031,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 1600,
+      "last": 1799,
+      "statistic": 0.18000000000000002,
+      "pvalue": 0.1111111111111111,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 1700,
+      "last": 1899,
+      "statistic": 0.125,
+      "pvalue": 0.7619047619047619,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 1800,
+      "last": 1999,
+      "statistic": 0.23500000000000001,
+      "pvalue": 0.023809523809523808,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 1900,
+      "last": 2099,
+      "statistic": 0.13,
+      "pvalue": 0.47619047619047616,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 2000,
+      "last": 2199,
+      "statistic": 0.11999999999999998,
+      "pvalue": 0.42857142857142855,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 2100,
+      "last": 2299,
+      "statistic": 0.10999999999999999,
+      "pvalue": 0.7380952380952381,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 2200,
+      "last": 2399,
+      "statistic": 0.12500000000000003,
+      "pvalue": 0.3492063492063492,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 2300,
+      "last": 2499,
+      "statistic": 0.1,
+      "pvalue": 0.8809523809523809,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 2400,
+      "last": 2599,
+      "statistic": 0.1,
+      "pvalue": 0.9285714285714286,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 2500,
+      "last": 2699,
+      "statistic": 0.22500000000000003,
+      "pvalue": 0.07936507936507936,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 2600,
+      "last": 2799,
+      "statistic": 0.11,
+      "pvalue": 0.8650793650793651,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 2700,
+      "last": 2899,
+      "statistic": 0.13,
+      "pvalue": 0.7301587301587301,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 2800,
+      "last": 2999,
+      "statistic": 0.105,
+      "pvalue": 0.8968253968253969,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 2900,
+      "last": 3099,
+      "statistic": 0.13999999999999996,
+      "pvalue": 0.40476190476190477,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 3000,
+      "last": 3199,
+      "statistic": 0.09999999999999995,
+      "pvalue": 0.9206349206349206,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 3100,
+      "last": 3299,
+      "statistic": 0.115,
+      "pvalue": 0.7619047619047619,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 3200,
+      "last": 3399,
+      "statistic": 0.14,
+      "pvalue": 0.46825396825396826,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 3300,
+      "last": 3499,
+      "statistic": 0.135,
+      "pvalue": 0.5079365079365079,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 3400,
+      "last": 3599,
+      "statistic": 0.135,
+      "pvalue": 0.626984126984127,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 3500,
+      "last": 3699,
+      "statistic": 0.15000000000000002,
+      "pvalue": 0.3333333333333333,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 3600,
+      "last": 3799,
+      "statistic": 0.19500000000000003,
+      "pvalue": 0.15079365079365079,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 3700,
+      "last": 3899,
+      "statistic": 0.22499999999999998,
+      "pvalue": 0.015873015873015872,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 3800,
+      "last": 3999,
+      "statistic": 0.12,
+      "pvalue": 0.5714285714285714,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 3900,
+      "last": 4099,
+      "statistic": 0.08500000000000003,
+      "pvalue": 0.9682539682539683,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 4000,
+      "last": 4199,
+      "statistic": 0.145,
+      "pvalue": 0.4523809523809524,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 4100,
+      "last": 4299,
+      "statistic": 0.18,
+      "pvalue": 0.19047619047619047,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 4200,
+      "last": 4399,
+      "statistic": 0.195,
+      "pvalue": 0.2619047619047619,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 4300,
+      "last": 4499,
+      "statistic": 0.18,
+      "pvalue": 0.1984126984126984,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 4400,
+      "last": 4599,
+      "statistic": 0.095,
+      "pvalue": 0.9523809523809523,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 4500,
+      "last": 4699,
+      "statistic": 0.20500000000000002,
+      "pvalue": 0.15079365079365079,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 4600,
+      "last": 4799,
+      "statistic": 0.16999999999999998,
+      "pvalue": 0.24603174603174602,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 4700,
+      "last": 4899,
+      "statistic": 0.15500000000000003,
+      "pvalue": 0.373015873015873,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 4800,
+      "last": 4999,
+      "statistic": 0.20500000000000002,
+      "pvalue": 0.06349206349206349,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 4900,
+      "last": 5099,
+      "statistic": 0.14999999999999997,
+      "pvalue": 0.40476190476190477,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 5000,
+      "last": 5199,
+      "statistic": 0.125,
+      "pvalue": 0.6666666666666666,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 5100,
+      "last": 5299,
+      "statistic": 0.175,
+      "pvalue": 0.14285714285714285,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 5200,
+      "last": 5399,
+      "statistic": 0.15,
+      "pvalue": 0.3412698412698413,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 5300,
+      "last": 5499,
+      "statistic": 0.18500000000000003,
+      "pvalue": 0.1349206349206349,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 5400,
+      "last": 5599,
+      "statistic": 0.12499999999999999,
+      "pvalue": 0.7063492063492064,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 5500,
+      "last": 5699,
+      "statistic": 0.125,
+      "pvalue": 0.5952380952380952,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 5600,
+      "last": 5799,
+      "statistic": 0.19,
+      "pvalue": 0.15079365079365079,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 5700,
+      "last": 5899,
+      "statistic": 0.175,
+      "pvalue": 0.07936507936507936,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 5800,
+      "last": 5999,
+      "statistic": 0.11499999999999999,
+      "pvalue": 0.746031746031746,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 5900,
+      "last": 6099,
+      "statistic": 0.16499999999999998,
+      "pvalue": 0.21428571428571427,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 6000,
+      "last": 6199,
+      "statistic": 0.15499999999999997,
+      "pvalue": 0.1984126984126984,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 6100,
+      "last": 6299,
+      "statistic": 0.09000000000000001,
+      "pvalue": 0.8333333333333334,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 6200,
+      "last": 6399,
+      "statistic": 0.175,
+      "pvalue": 0.1746031746031746,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 6300,
+      "last": 6499,
+      "statistic": 0.16000000000000003,
+      "pvalue": 0.2777777777777778,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 6400,
+      "last": 6599,
+      "statistic": 0.13,
+      "pvalue": 0.5317460317460317,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 6500,
+      "last": 6699,
+      "statistic": 0.11499999999999999,
+      "pvalue": 0.6825396825396826,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 6600,
+      "last": 6799,
+      "statistic": 0.20500000000000002,
+      "pvalue": 0.1349206349206349,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 6700,
+      "last": 6899,
+      "statistic": 0.15500000000000003,
+      "pvalue": 0.4523809523809524,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 6800,
+      "last": 6999,
+      "statistic": 0.10500000000000001,
+      "pvalue": 0.8174603174603174,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 6900,
+      "last": 7099,
+      "statistic": 0.11,
+      "pvalue": 0.8095238095238095,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 7000,
+      "last": 7199,
+      "statistic": 0.195,
+      "pvalue": 0.0873015873015873,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 7100,
+      "last": 7299,
+      "statistic": 0.14500000000000002,
+      "pvalue": 0.5238095238095238,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 7200,
+      "last": 7399,
+      "statistic": 0.19999999999999996,
+      "pvalue": 0.2857142857142857,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 7300,
+      "last": 7499,
+      "statistic": 0.38,
+      "pvalue": 0.007936507936507936,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 7400,
+      "last": 7599,
+      "statistic": 0.44,
+      "pvalue": 0.015873015873015872,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 7500,
+      "last": 7699,
+      "statistic": 0.135,
+      "pvalue": 0.7619047619047619,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 7600,
+      "last": 7799,
+      "statistic": 0.365,
+      "pvalue": 0.023809523809523808,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 7700,
+      "last": 7899,
+      "statistic": 0.15499999999999997,
+      "pvalue": 0.5714285714285714,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 7800,
+      "last": 7999,
+      "statistic": 0.20000000000000004,
+      "pvalue": 0.373015873015873,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 7900,
+      "last": 8099,
+      "statistic": 0.24,
+      "pvalue": 0.15079365079365079,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 8000,
+      "last": 8199,
+      "statistic": 0.15499999999999997,
+      "pvalue": 0.5714285714285714,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 8100,
+      "last": 8299,
+      "statistic": 0.10999999999999999,
+      "pvalue": 0.7936507936507936,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 8200,
+      "last": 8399,
+      "statistic": 0.12000000000000001,
+      "pvalue": 0.7936507936507936,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 8300,
+      "last": 8499,
+      "statistic": 0.13000000000000006,
+      "pvalue": 0.6746031746031746,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 8400,
+      "last": 8599,
+      "statistic": 0.32500000000000007,
+      "pvalue": 0.023809523809523808,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 8500,
+      "last": 8699,
+      "statistic": 0.22500000000000003,
+      "pvalue": 0.24603174603174602,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 8600,
+      "last": 8799,
+      "statistic": 0.12500000000000003,
+      "pvalue": 0.6428571428571429,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 8700,
+      "last": 8899,
+      "statistic": 0.13,
+      "pvalue": 0.6507936507936508,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 8800,
+      "last": 8999,
+      "statistic": 0.175,
+      "pvalue": 0.21428571428571427,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 8900,
+      "last": 9099,
+      "statistic": 0.11000000000000001,
+      "pvalue": 0.8968253968253969,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 9000,
+      "last": 9199,
+      "statistic": 0.18,
+      "pvalue": 0.15873015873015872,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 9100,
+      "last": 9299,
+      "statistic": 0.09999999999999999,
+      "pvalue": 0.9126984126984127,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 9200,
+      "last": 9399,
+      "statistic": 0.235,
+      "pvalue": 0.031746031746031744,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 9300,
+      "last": 9499,
+      "statistic": 0.14000000000000004,
+      "pvalue": 0.7301587301587301,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 9400,
+      "last": 9599,
+      "statistic": 0.21000000000000002,
+      "pvalue": 0.047619047619047616,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 9500,
+      "last": 9699,
+      "statistic": 0.185,
+      "pvalue": 0.21428571428571427,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 9600,
+      "last": 9799,
+      "statistic": 0.13,
+      "pvalue": 0.7142857142857143,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 9700,
+      "last": 9899,
+      "statistic": 0.20499999999999996,
+      "pvalue": 0.0873015873015873,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 9800,
+      "last": 9999,
+      "statistic": 0.355,
+      "pvalue": 0.015873015873015872,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 9900,
+      "last": 10099,
+      "statistic": 0.24,
+      "pvalue": 0.11904761904761904,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 10000,
+      "last": 10199,
+      "statistic": 0.24,
+      "pvalue": 0.11904761904761904,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 10100,
+      "last": 10299,
+      "statistic": 0.32499999999999996,
+      "pvalue": 0.007936507936507936,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 10200,
+      "last": 10399,
+      "statistic": 0.18500000000000005,
+      "pvalue": 0.1746031746031746,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 10300,
+      "last": 10499,
+      "statistic": 0.24000000000000002,
+      "pvalue": 0.21428571428571427,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 10400,
+      "last": 10599,
+      "statistic": 0.21000000000000002,
+      "pvalue": 0.4126984126984127,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 10500,
+      "last": 10699,
+      "statistic": 0.235,
+      "pvalue": 0.21428571428571427,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 10600,
+      "last": 10799,
+      "statistic": 0.23000000000000004,
+      "pvalue": 0.2857142857142857,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 10700,
+      "last": 10899,
+      "statistic": 0.31,
+      "pvalue": 0.06349206349206349,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 10800,
+      "last": 10999,
+      "statistic": 0.335,
+      "pvalue": 0.07142857142857142,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 10900,
+      "last": 11099,
+      "statistic": 0.41000000000000003,
+      "pvalue": 0.007936507936507936,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 11300,
+      "last": 11499,
+      "statistic": 0.25,
+      "pvalue": 0.30158730158730157,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 11400,
+      "last": 11599,
+      "statistic": 0.3,
+      "pvalue": 0.15079365079365079,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 11500,
+      "last": 11699,
+      "statistic": 0.29,
+      "pvalue": 0.015873015873015872,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 11600,
+      "last": 11799,
+      "statistic": 0.135,
+      "pvalue": 0.7063492063492064,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 11700,
+      "last": 11899,
+      "statistic": 0.10000000000000002,
+      "pvalue": 0.9365079365079365,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 11800,
+      "last": 11999,
+      "statistic": 0.1,
+      "pvalue": 0.8015873015873016,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 11900,
+      "last": 12099,
+      "statistic": 0.15500000000000003,
+      "pvalue": 0.1349206349206349,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 12000,
+      "last": 12199,
+      "statistic": 0.11500000000000002,
+      "pvalue": 0.4523809523809524,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 12100,
+      "last": 12299,
+      "statistic": 0.10999999999999999,
+      "pvalue": 0.6428571428571429,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 12200,
+      "last": 12399,
+      "statistic": 0.09500000000000003,
+      "pvalue": 0.9523809523809523,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 12300,
+      "last": 12499,
+      "statistic": 0.11000000000000001,
+      "pvalue": 0.8015873015873016,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 12400,
+      "last": 12599,
+      "statistic": 0.10999999999999999,
+      "pvalue": 0.7380952380952381,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 12500,
+      "last": 12699,
+      "statistic": 0.21500000000000002,
+      "pvalue": 0.24603174603174602,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 12600,
+      "last": 12799,
+      "statistic": 0.235,
+      "pvalue": 0.1111111111111111,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 12700,
+      "last": 12899,
+      "statistic": 0.16500000000000004,
+      "pvalue": 0.6031746031746031,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 12800,
+      "last": 12999,
+      "statistic": 0.225,
+      "pvalue": 0.18253968253968253,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 12900,
+      "last": 13099,
+      "statistic": 0.14500000000000002,
+      "pvalue": 0.6428571428571429,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 13000,
+      "last": 13199,
+      "statistic": 0.145,
+      "pvalue": 0.5158730158730159,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 13100,
+      "last": 13299,
+      "statistic": 0.115,
+      "pvalue": 0.8888888888888888,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 13200,
+      "last": 13399,
+      "statistic": 0.16999999999999998,
+      "pvalue": 0.42857142857142855,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 13300,
+      "last": 13499,
+      "statistic": 0.15500000000000003,
+      "pvalue": 0.42857142857142855,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 13400,
+      "last": 13599,
+      "statistic": 0.145,
+      "pvalue": 0.5714285714285714,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 13500,
+      "last": 13699,
+      "statistic": 0.13,
+      "pvalue": 0.30158730158730157,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 13600,
+      "last": 13799,
+      "statistic": 0.155,
+      "pvalue": 0.36507936507936506,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 13700,
+      "last": 13899,
+      "statistic": 0.185,
+      "pvalue": 0.12698412698412698,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 13800,
+      "last": 13999,
+      "statistic": 0.12500000000000006,
+      "pvalue": 0.6507936507936508,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 13900,
+      "last": 14099,
+      "statistic": 0.25,
+      "pvalue": 0.015873015873015872,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 14000,
+      "last": 14199,
+      "statistic": 0.125,
+      "pvalue": 0.5317460317460317,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 14100,
+      "last": 14299,
+      "statistic": 0.20500000000000002,
+      "pvalue": 0.023809523809523808,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 14200,
+      "last": 14399,
+      "statistic": 0.15499999999999997,
+      "pvalue": 0.16666666666666666,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 14300,
+      "last": 14499,
+      "statistic": 0.105,
+      "pvalue": 0.873015873015873,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 14400,
+      "last": 14599,
+      "statistic": 0.11500000000000002,
+      "pvalue": 0.6984126984126984,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 14500,
+      "last": 14699,
+      "statistic": 0.13,
+      "pvalue": 0.6507936507936508,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 14600,
+      "last": 14799,
+      "statistic": 0.185,
+      "pvalue": 0.06349206349206349,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 14700,
+      "last": 14899,
+      "statistic": 0.16499999999999998,
+      "pvalue": 0.23015873015873015,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 14800,
+      "last": 14999,
+      "statistic": 0.125,
+      "pvalue": 0.5238095238095238,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 14900,
+      "last": 15099,
+      "statistic": 0.15499999999999997,
+      "pvalue": 0.23809523809523808,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 15000,
+      "last": 15199,
+      "statistic": 0.11,
+      "pvalue": 0.8809523809523809,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 15100,
+      "last": 15299,
+      "statistic": 0.16000000000000003,
+      "pvalue": 0.3412698412698413,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 15200,
+      "last": 15399,
+      "statistic": 0.14,
+      "pvalue": 0.5158730158730159,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 15300,
+      "last": 15499,
+      "statistic": 0.18,
+      "pvalue": 0.2857142857142857,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 15400,
+      "last": 15599,
+      "statistic": 0.13,
+      "pvalue": 0.6507936507936508,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 15500,
+      "last": 15699,
+      "statistic": 0.19,
+      "pvalue": 0.15873015873015872,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 15600,
+      "last": 15799,
+      "statistic": 0.18,
+      "pvalue": 0.2777777777777778,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 15700,
+      "last": 15899,
+      "statistic": 0.28,
+      "pvalue": 0.1746031746031746,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 15800,
+      "last": 15999,
+      "statistic": 0.08,
+      "pvalue": 0.9841269841269841,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 15900,
+      "last": 16099,
+      "statistic": 0.275,
+      "pvalue": 0.1984126984126984,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 16000,
+      "last": 16199,
+      "statistic": 0.19,
+      "pvalue": 0.29365079365079366,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 16100,
+      "last": 16299,
+      "statistic": 0.145,
+      "pvalue": 0.16666666666666666,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 16200,
+      "last": 16399,
+      "statistic": 0.155,
+      "pvalue": 0.19047619047619047,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 16300,
+      "last": 16499,
+      "statistic": 0.135,
+      "pvalue": 0.29365079365079366,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 16400,
+      "last": 16599,
+      "statistic": 0.15499999999999997,
+      "pvalue": 0.23015873015873015,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 16500,
+      "last": 16699,
+      "statistic": 0.08999999999999998,
+      "pvalue": 0.9444444444444444,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 16600,
+      "last": 16799,
+      "statistic": 0.135,
+      "pvalue": 0.6031746031746031,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 16700,
+      "last": 16899,
+      "statistic": 0.13,
+      "pvalue": 0.6428571428571429,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 16800,
+      "last": 16999,
+      "statistic": 0.15999999999999998,
+      "pvalue": 0.5158730158730159,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 16900,
+      "last": 17099,
+      "statistic": 0.165,
+      "pvalue": 0.49206349206349204,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 17000,
+      "last": 17199,
+      "statistic": 0.23000000000000004,
+      "pvalue": 0.14285714285714285,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 17100,
+      "last": 17299,
+      "statistic": 0.2,
+      "pvalue": 0.30952380952380953,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 17200,
+      "last": 17399,
+      "statistic": 0.11000000000000001,
+      "pvalue": 0.5238095238095238,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 17300,
+      "last": 17499,
+      "statistic": 0.135,
+      "pvalue": 0.38095238095238093,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 17400,
+      "last": 17599,
+      "statistic": 0.18500000000000003,
+      "pvalue": 0.14285714285714285,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 17500,
+      "last": 17699,
+      "statistic": 0.165,
+      "pvalue": 0.2222222222222222,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 17600,
+      "last": 17799,
+      "statistic": 0.15499999999999997,
+      "pvalue": 0.3412698412698413,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 17700,
+      "last": 17899,
+      "statistic": 0.15000000000000002,
+      "pvalue": 0.30952380952380953,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 17800,
+      "last": 17999,
+      "statistic": 0.235,
+      "pvalue": 0.1349206349206349,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 17900,
+      "last": 18099,
+      "statistic": 0.23,
+      "pvalue": 0.25396825396825395,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 18000,
+      "last": 18199,
+      "statistic": 0.22999999999999998,
+      "pvalue": 0.23015873015873015,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 18100,
+      "last": 18299,
+      "statistic": 0.16499999999999998,
+      "pvalue": 0.5,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 18200,
+      "last": 18399,
+      "statistic": 0.295,
+      "pvalue": 0.007936507936507936,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 18300,
+      "last": 18499,
+      "statistic": 0.13,
+      "pvalue": 0.8095238095238095,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 18400,
+      "last": 18599,
+      "statistic": 0.15000000000000002,
+      "pvalue": 0.3253968253968254,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 18500,
+      "last": 18699,
+      "statistic": 0.17500000000000002,
+      "pvalue": 0.38095238095238093,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 18600,
+      "last": 18799,
+      "statistic": 0.31,
+      "pvalue": 0.023809523809523808,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 18700,
+      "last": 18899,
+      "statistic": 0.305,
+      "pvalue": 0.015873015873015872,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 18800,
+      "last": 18999,
+      "statistic": 0.13000000000000003,
+      "pvalue": 0.5,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 18900,
+      "last": 19099,
+      "statistic": 0.215,
+      "pvalue": 0.15079365079365079,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 19000,
+      "last": 19199,
+      "statistic": 0.26,
+      "pvalue": 0.07936507936507936,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 19100,
+      "last": 19299,
+      "statistic": 0.15499999999999997,
+      "pvalue": 0.5714285714285714,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 19200,
+      "last": 19399,
+      "statistic": 0.20500000000000002,
+      "pvalue": 0.3253968253968254,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 19300,
+      "last": 19499,
+      "statistic": 0.26,
+      "pvalue": 0.1111111111111111,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 19400,
+      "last": 19599,
+      "statistic": 0.12499999999999997,
+      "pvalue": 0.7777777777777778,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 19500,
+      "last": 19699,
+      "statistic": 0.19000000000000003,
+      "pvalue": 0.14285714285714285,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 19600,
+      "last": 19799,
+      "statistic": 0.095,
+      "pvalue": 0.9603174603174603,
+      "hit": false,
+      "allocations": 126,
+      "exact": true
+    },
+    {
+      "boundary": 19700,
+      "last": 19899,
+      "statistic": 0.20500000000000002,
+      "pvalue": 0.05555555555555555,
+      "hit": true,
+      "allocations": 126,
+      "exact": true
+    }
+  ],
+  "cp_s": [
+    104.685
+  ],
+  "alarms_s": [
+    105.687
+  ]
+}

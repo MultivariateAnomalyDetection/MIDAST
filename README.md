@@ -1,252 +1,67 @@
-# topotest_in_midast
+# MIDAST | Local block permutations
 
-This repository integrates topological data analysis (TDA) tools from the `topotests` library into the MIDAST change-point detection framework.
+This research copy contains the updated detectors and a reproducible comparison with the supplied initial_repo.zip. The updated case notebook is **MIDAST_article.ipynb**. The pre-existing notebooks and original README in historical/ document previous experiments. Their paths, saved outputs and parameters can differ from the current manuscript.
 
----
+## Applying only the source and tests
 
-## Installation
+The detector and tests are already updated in this directory. To update a separate, unchanged extraction of the original archive, run the following from the root of that other extraction. The patch excludes notebooks, data, logs and experiment scripts.
 
-The repository supports Python 3.10–3.12. From the repository root, create and
-activate the virtual environment, then install the project and the dependencies
-used by MIDAST and the benchmark notebooks:
+    git apply --check /path/to/MIDAST_permutations.patch
+    git apply /path/to/MIDAST_permutations.patch
 
-```bash
-uv venv --python 3.12 .venv
-source .venv/bin/activate
+Use the commands below for local execution. The original pyproject.toml targets unrelated wheel directories and is retained for comparison. It is not the installation route for these experiments.
 
-uv pip install -e . -e topotests \
-  -r MIDAST/requirements.txt \
-  -r topotests/requirements.txt \
-  -r data/real/human_activity_segmentation_challenge/requirements.txt \
-  -r data/real/time-series-segmentation-benchmark/requirements.txt
-```
+## Quick start
 
-The benchmark requirements use `aeon>=1.7.0`. The older `aeon==0.1.0rc0`
-requires `numpy<1.25` and is incompatible with the current project
-dependencies. The R-backed MIDAST tests additionally require R; without R,
-`rpy2` can be installed in ABI mode with `RPY2_CFFI_MODE=ABI`, but R-backed
-tests will remain unavailable.
+From the directory containing this file, in Python 3.12:
 
-Check the installation with:
+    python -m pip install -r requirements-audit.txt
+    export PYTHONPATH="$PWD/MIDAST:$PWD/topotests"
+    python -m unittest discover -s tests -v
+    python experiments/corrected.py --cases corr sine
+    python experiments/corrected.py --cases motor --jobs 2
 
-```bash
-python -m pip check
-```
+The CSV summary and detailed JSON records are already in experiments/results. Exact permutations in three dimensions can take several minutes. Use the local copies of both MIDAST and topotests. R is optional and was not used for these experiments.
 
----
+## Local decision
 
-## Notebook: `Test_single_traj.ipynb`
+    from src.multivariate_statistical_test_method import OnlineChangeDetector
+    from experiments.article_data import load_case
+    x, time_s = load_case("motor")
+    detector = OnlineChangeDetector("TopologyTest")
+    change_points = detector.fit(x, window_size=200, shift=100, alpha=0.10,
+        persistence_r=3, curve_type="betti_fast", block_size=40,
+        permutation_mode="exact")
+    print(change_points, detector.alarm_indices, detector.alarms_)
 
-The notebook demonstrates end-to-end change-point detection on a single simulated trajectory. Below are the key functions and classes used.
+For each pair of windows, retain the first block_size observations of every slot of length block_size + block_gap. Both windows must contain the same integer number K of complete slots. The optional block_gap counts omitted sampled observations per slot, including at the end of each window. Assign the pooled 2K blocks to two groups of K, retaining the coordinate vectors and within-block order. Recompute the same raw statistic on each resulting pair, including its interpolation grid for TopologyTest. This uses full regrouped samples rather than averages of per-block Betti curves.
 
----
+The exact p-value is the fraction of allocations with a statistic at least as large as observed. The KS statistic in two dimensions and the topological distance are symmetric. Evaluating one representative per complementary pair gives 126 distinct unordered allocations when K=5. The custom and other paths enumerate both directions. Ties are included, allowing 1e-12 relative rounding error. Monte Carlo uses the original split and B independent uniformly shuffled balanced masks, with p=(1 + number at least as extreme)/(B+1). Every reassignment uses each retained observation once. An observation can occur again in another replicate.
 
-### Data generation
+- Online uses block_size=1 by default, which permutes individual vectors. Pass an explicit block_size for temporal block permutations. All principal article runs use five blocks per window, length 40 for the motorbike or 20 for the simulations. This is an experimental choice. Select a layout before testing.
+- Offline use ChangeDetector(..., mode="enhanced").fit(..., block_size=..., permutation_mode="exact"). Without block_size the original test-specific p-value path remains available, including the historic two-sided topological test. The separate offline calibrate() method now uses disjoint, geometry-matched reference pairs. It cannot be combined with the local permutation path. Its empirical p-value can be no smaller than 1/(number of reference pairs + 1).
+- auto enumerates up to 512 allocations, then switches to Monte Carlo. exact has a 100,000-allocation safety limit. monte_carlo takes n_permutations, falling back to loops or bn. Pass rng as a seed or NumPy generator. In exact mode these counts and seeds do not affect results. n_jobs is available for exact offline runs.
+- The statistic should be deterministic, large for discrepancies, and invariant to within-group ordering of the whole blocks. A custom test returns (pvalue, statistic). Its internal p-value is ignored when the outer permutation test supplies the p-value. Only the two-dimensional KS and TopologyTest paths have optimized score evaluation.
+- Block exchangeability under the null is needed for finite-sample permutation validity. Autocorrelation can invalidate this assumption. Enumeration alone does not establish it. The threshold alpha is local. No full-stream false-alarm guarantee is claimed.
 
-#### `SubGaussianTrajectory`
-*Module: `MIDAST/src/sub_gaussian_simulations.py`*
+## Online clock and offline indexing
 
-Generates bivariate sub-Gaussian trajectories with a structural break in the correlation structure.
+Online scans start at boundary 2m, as in the original code, to isolate calibration effects. Use first_boundary=m for the earliest feasible comparison. A boundary j uses [j-m,j) and [j,j+m). Consecutive p-values at most alpha count as hits. Alarm row j+m-1 is the last required observation, without CPU latency. fast takes the maximum of the last up to three hits. accurate searches every admissible boundary within m of the first hit using only data through the alarm row. Both return the earliest maximum on exact ties. A new cycle waits for two fresh windows after the last alarm. This can miss nearby changes. Use store_trace=False to avoid storing per-scan diagnostic records. The API takes a complete array but every decision uses only its observed prefix.
 
-```python
-instance = SubGaussianTrajectory()
-instance.set_setup(setup)
-df = instance.single_trial(experiment_id="1", n=1000, n_star=300, save_dir="NEW")
-```
+Offline includes the last full pair, records the actual span with exclusive right end and, for a positive inter-window gap, uses the floor of the midpoint between inner endpoints. Otherwise it uses the start of the right window. The persistence filter uses <= alpha. Group representatives use the lower middle of the tied maximizing positions. The previous index-median implementation could return a non-maximizing point.
 
-| Parameter | Description |
-|-----------|-------------|
-| `setup` | Dict keyed by `experiment_id`. Each entry contains `alpha1`, `alpha2` (stability indices), `rho_before`, `rho_after` (correlations). |
-| `n` | Total number of observations. |
-| `n_star` | Change-point index — correlation changes at this position. |
-| `save_dir` | Directory where the CSV is saved. |
+## Reproducing the comparisons
 
-Returns a `pd.DataFrame` with columns `x` and `y`.
+Use the trusted original archive as the argument to baseline scripts. These load the original detector in a separate process. Re-running overwrites the corresponding result files. Commands below assume initial_repo.zip is one directory above this extracted folder.
 
----
+    python experiments/original.py ../initial_repo.zip --jobs 2
+    python experiments/corrected.py --jobs 2
+    python experiments/corrected.py --cases corr sine --individual
+    python experiments/motor_r2.py
+    python experiments/topo_null_original.py ../initial_repo.zip
+    python experiments/topo_null.py --jobs 3
+    python experiments/paired.py ../initial_repo.zip --jobs 2
+    python experiments/paired.py ../initial_repo.zip --jobs 2 --rho 0.9 --out experiments/results/strong.json
+    python experiments/summarize.py
 
-#### `varmax_simulations`
-*Module: `MIDAST/src/varmax_simulations.py`*
-
-Simulates a *d*-dimensional VARMAX(*p*, *q*) series with an optional mean shift at a given index.
-
-```python
-df2 = varmax_simulations(
-    N=1000, d=2, n_star=500,
-    AR_params=np.array([[0.5, 0.1], [0.2, 0.3]]),
-    mean_shift=np.array([0, 1]),
-    seed=42,
-)
-```
-
-| Parameter | Description |
-|-----------|-------------|
-| `N` | Total number of observations. |
-| `d` | Dimensionality of the series. |
-| `n_star` | Change-point index (0-based); mean shift is applied from this point onward. |
-| `AR_params` | AR coefficient matrices, shape `(p, d, d)` or `(d, d)` for *p* = 1. `None` = no AR component. |
-| `MA_params` | MA coefficient matrices, shape `(q, d, d)` or `(d, d)` for *q* = 1. `None` = no MA component. |
-| `sigma` | Innovation covariance `(d, d)`. `None` defaults to identity. |
-| `mean_shift` | Scalar or array of length *d* added for *t* ≥ `n_star`. |
-| `seed` | Random seed. |
-
-Returns `np.ndarray` of shape `(N, d)`.
-
----
-
-### Topological curves
-
-#### `compute_betti_curve_alpha`
-*Module: `topotests/topotest/betti_curve.py`*
-
-Computes Betti curves (β₀ and β₁ as functions of the filtration radius) using an **Alpha Complex**.
-
-```python
-filtration_values, betti_curves = compute_betti_curve_alpha(points, max_homology_dim=1)
-```
-
-- `filtration_values` — sorted filtration parameter values at which Betti numbers change.
-- `betti_curves` — list of arrays, one per homology dimension.
-
-#### `compute_betti_curve_alpha_fast`
-*Module: `topotests/topotest/betti_curve.py`*
-
-Faster variant of `compute_betti_curve_alpha` producing identical results. Recommended when computing many curves inside a sliding window.
-
-```python
-filt, curves = compute_betti_curve_alpha_fast(points)
-```
-
----
-
-### Change-point detection
-
-#### `ChangeDetector`
-*Module: `MIDAST/src/multivariate_statistical_test_method.py`*
-
-Sliding-window change-point detector. Applies a two-sample statistical test between adjacent windows and accumulates evidence of a structural break.
-
-```python
-detector = ChangeDetector(test_name="TopologyTest", mode="enhanced")
-
-results_df = detector.fit(
-    df=data,
-    window_size=200,
-    shift=10,
-    curve_type="betti_fast",   # or "ecc"
-    intra_window_step=2,       # q
-    gap=10,                    # ℓ
-)
-
-results = detector.analyze_results(
-    results_df=results_df,
-    alpha=0.05,
-    max_no_changes=1,
-    persistence_r=3,
-)
-```
-
-**Constructor parameters**
-
-| Parameter | Description |
-|-----------|-------------|
-| `test_name` | Two-sample test: `"KSTest"`, `"TopologyTest"`, `"MMDTest"`, `"KernelDensitiesTest"`, `"CramerTest"`, `"CopulaTest"`, or `"custom"`. |
-| `mode` | `"legacy"` (default) — backward-compatible; `"enhanced"` — sparse sampling and gap support; `"enhanced_faster"` — delegates to `OnlineChangeDetector`. |
-
-**`fit()` parameters**
-
-| Parameter | Description |
-|-----------|-------------|
-| `df` | Input data as `np.ndarray` or `pd.DataFrame`. |
-| `window_size` | Size *m* of each comparison window. |
-| `shift` | Step Δ between consecutive window positions. |
-| `intra_window_step` | *q* — sparse sampling step within a window (enhanced only, default 1). |
-| `gap` | *ℓ* — gap between the two compared windows (enhanced only, default 0). |
-| `use_empirical_pvalue` | Use calibrated empirical p-values instead of asymptotic ones. |
-| `curve_type` | Topological summary for `TopologyTest`: `"ecc"` or `"betti_fast"`. |
-
-**`analyze_results()` parameters**
-
-| Parameter | Description |
-|-----------|-------------|
-| `results_df` | DataFrame returned by `fit()`. |
-| `alpha` | Significance level. |
-| `max_no_changes` | Maximum number of change points to report. |
-| `persistence_r` | *r* — require *r* consecutive rejections before declaring a change point (reduces false positives). |
-
-Returns a list of detected change-point indices.
-
-To use a user-defined two-sample test, set `test_name="custom"` and pass a
-callable as `custom_test` when constructing the detector. The callable must
-accept `(values1, values2, **kwargs)` and return `(pvalue, statistic)`.
-Keyword arguments supplied to `fit()`, `calibrate()`, or online `fit()` are
-forwarded to it. A mapping with `pvalue` and `statistic` keys, or an object
-with matching attributes, is also accepted.
-
----
-
-#### `OnlineChangeDetector`
-*Module: `MIDAST/src/multivariate_statistical_test_method.py`*
-
-Used internally when `mode="enhanced_faster"`. Provides a faster online scan that trades off some flexibility for speed.
-
-```python
-results = change_point_detection(
-    df=df.values,
-    method="TopologyTest",
-    n_bkps=1,
-    window_size=200,
-    shift=10,
-    alpha=0.05,
-    mode="enhanced_faster",
-    persistence_r=3,
-    fast_or_accurate="accurate",
-)
-```
-
-| Parameter | Description |
-|-----------|-------------|
-| `persistence_r` | Consecutive rejections required. |
-| `fast_or_accurate` | `"fast"` — quick CP location heuristic; `"accurate"` — refined CP location. |
-
----
-
-#### `change_point_detection` (notebook helper)
-*Defined in `Test_single_traj.ipynb`*
-
-Convenience wrapper around `ChangeDetector` and `OnlineChangeDetector` that dispatches to the correct backend based on `method` and `mode`.
-
-```python
-results = change_point_detection(
-    df=df.values,
-    method="KSTest",       # or "TopologyTest", "MMDTest", etc.
-    n_bkps=1,
-    window_size=200,
-    shift=10,
-    alpha=0.05,
-    mode="enhanced",       # "legacy", "enhanced", "enhanced_faster"
-    intra_window_step=2,
-    gap=10,
-    persistence_r=3,
-)
-```
-
-Returns a list of detected change-point indices (empty list if none detected).
-
----
-
-### Configuration
-
-Global constants defined in the notebook control all experiments:
-
-| Constant | Default | Description |
-|----------|---------|-------------|
-| `WINDOW_SIZE` | 200 | Sliding window size *m*. |
-| `N_BKPS` | 1 | Expected number of change points. |
-| `ALPHA` | 0.05 | Significance level. |
-| `N_LIST` | `[1000]` | Trajectory lengths to test. |
-| `MODE` | `"enhanced"` | Detection mode. |
-| `INTRA_WINDOW_STEP` | 2 | Sparse sampling step *q* (enhanced mode). |
-| `GAP` | 10 | Gap *ℓ* between windows (enhanced mode). |
-| `PERSISTENCE_R` | 3 | Required consecutive rejections *r*. |
-| `CALIBRATION_DATA` | `None` | Optional stable-regime data for empirical p-value calibration. |
+The manuscript determines the window settings, thresholds and data generation parameters. The block configuration and the seed used to reproduce the original topological permutations are choices for this audit. The original source includes no gen_data.py. We reconstruct the sinusoid using 12 cycles per segment, index j/500, Gaussian noise and a shared generator seeded with 20260908. The old plot contains six cycles. Exact identity with the authors' missing generator cannot be guaranteed. The original online decision uses only observed_distance. For repeated controls loops=1 saves time without changing that score. The full article examples use the original counts of 100 or 50 and seed 20261220. Changes to implementation details between releases may alter results. Times in JSON are diagnostics under concurrent workloads and must not be used for a speed claim.

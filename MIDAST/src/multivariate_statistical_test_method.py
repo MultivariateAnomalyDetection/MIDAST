@@ -223,44 +223,36 @@ class ChangeDetector:
             gap (int): Gap between compared windows (l).
             **kwargs: Additional arguments for the statistical test.
         """
-        if self.mode == "legacy":
+        if self.mode != "enhanced":
             raise ValueError(
                 "Calibration is only available in enhanced mode. "
                 "Use mode='enhanced' in constructor."
             )
 
-        n_rows = df.shape[0]
-        q = intra_window_step
-
-        # Extract all possible windows from calibration data
-        window_span = (window_size - 1) * q + 1
-        n_windows = (n_rows - window_span) // (window_span // 2) + 1
-
-        if n_windows < 2:
-            raise ValueError("Calibration data too short. Need at least 2 windows.")
-
-        # Extract windows
-        windows = []
-        for i in range(n_windows):
-            start = i * (window_span // 2)
-            if start + window_span <= n_rows:
-                windows.append(self._extract_window(df, start, window_size, q))
-
-        # Compute pairwise distances
+        from .block_permutation import positive_int
+        m = positive_int(window_size, "window_size")
+        q = positive_int(intra_window_step, "intra_window_step")
+        if not isinstance(gap, (int, np.integer)) or gap < 0:
+            raise ValueError("gap must be a nonnegative integer")
+        if n_calibration_pairs is not None:
+            positive_int(n_calibration_pairs, "n_calibration_pairs")
+        x = np.asarray(df)
+        if x.ndim == 1:
+            x = x[:, None]
+        span = (m-1)*q+1
+        # Each pair has the exact geometry of a monitored pair. No row is
+        # shared by distinct reference pairs. This path is offline only.
+        pair_length = 2*span+gap
         distances = []
-        n_pairs = 0
-        max_pairs = n_calibration_pairs if n_calibration_pairs else len(windows) * (len(windows) - 1) // 2
-
-        for i in range(len(windows)):
-            for j in range(i + 1, len(windows)):
-                if n_pairs >= max_pairs:
-                    break
-                result = self._compute_test(windows[i], windows[j], **kwargs)
-                distances.append(result[1])  # Store statistic/distance
-                n_pairs += 1
-            if n_pairs >= max_pairs:
+        for i in range(0,len(x)-pair_length+1,pair_length):
+            w1 = self._extract_window(x,i,m,q)
+            w2 = self._extract_window(x,i+span+gap,m,q)
+            distances.append(self._compute_test(w1,w2,**kwargs)[1])
+            if len(distances) == n_calibration_pairs:
                 break
-
+        if not distances:
+            raise ValueError("Reference must contain at least one complete pair")
+        self._reference_geometry = (m,q,gap)
         self.calibration_distances = np.array(distances)
         self.calibrated = True
         self.window_size = window_size
@@ -328,58 +320,55 @@ class ChangeDetector:
         results_statistic = {}
         results_pvalue = {}
 
-        n_rows, dimension = df.shape
-        q = intra_window_step
+        from .block_permutation import BlockPermutation, positive_int
+        x = np.asarray(df)
+        if x.ndim == 1:
+            x = x[:, None]
+        if x.ndim != 2 or not x.shape[1]:
+            raise ValueError("df must be an observation matrix")
+        n_rows = len(x)
+        m = positive_int(window_size, "window_size")
+        q = positive_int(intra_window_step, "intra_window_step")
+        shift = positive_int(shift, "shift")
+        if not isinstance(gap, (int, np.integer)) or gap < 0:
+            raise ValueError("gap must be a nonnegative integer")
+        max_start = self._compute_max_index(n_rows, m, q, gap)
+        if max_start < 0:
+            raise ValueError("Data too short for the specified pair of windows")
+        block_size = kwargs.pop("block_size", None)
+        n_jobs = positive_int(kwargs.pop("n_jobs", 1), "n_jobs")
+        tester = None
+        if block_size is not None:
+            if use_empirical_pvalue:
+                raise ValueError("Select either a local permutation test or empirical calibration")
+            tester = BlockPermutation(self, m, block_size, **kwargs)
+        if n_jobs > 1 and (tester is None or not tester._plan(x.shape[1])[2]):
+            raise ValueError("Parallel offline scan requires exact block permutations")
 
-        # Compute iteration range based on window parameters
-        if q == 1 and gap == 0:
-            # Legacy formula
-            max_start = n_rows - 2 * window_size
+        def compare(ind):
+            left_last = ind + (m-1)*q
+            start2 = left_last + gap + 1
+            right_last = start2 + (m-1)*q
+            position = start2 if gap == 0 else (left_last + start2)//2
+            left = self._extract_window(x, ind, m, q)
+            right = self._extract_window(x, start2, m, q)
+            if tester is None:
+                pvalue, stat = self._compute_test(left, right, **kwargs)
+                if use_empirical_pvalue and self.calibrated:
+                    pvalue = self.compute_empirical_pvalue(stat)
+            else:
+                result = tester.test(left,right)
+                pvalue, stat = result.pvalue, result.statistic
+            return position, ind, right_last + 1, stat, pvalue
+
+        starts = range(0, max_start + 1, shift)
+        if n_jobs == 1:
+            rows = [compare(i) for i in starts]
         else:
-            # Enhanced formula
-            max_start = self._compute_max_index(n_rows, window_size, q, gap)
-
-        if max_start <= 0:
-            raise ValueError(
-                f"Data too short for given parameters. Need at least "
-                f"{2 * (window_size - 1) * q + gap + 2} rows, got {n_rows}."
-            )
-
-        for ind in trange(0, max_start, shift):
-            # Extract windows
-            if q == 1 and gap == 0:
-                # Legacy: consecutive windows
-                values1 = df[ind : ind + window_size, :]
-                values2 = df[ind + window_size : ind + 2 * window_size, :]
-                position = int(ind + window_size)
-            else:
-                # Enhanced: sparse sampling with gap
-                values1 = self._extract_window(df, ind, window_size, q)
-                window2_start_idx = ind + (window_size - 1) * q + 1 + gap
-                values2 = self._extract_window(df, window2_start_idx, window_size, q)
-                window1_end = ind + (window_size - 1) * q
-                position = int((window1_end + window2_start_idx) // 2)
-
-            # Compute test
-            result = self._compute_test(values1, values2, **kwargs)
-
-            # Store results
-            results_statistic[position] = result[1]
-
-            # Compute p-value (empirical or from test)
-            if use_empirical_pvalue and self.calibrated:
-                results_pvalue[position] = self.compute_empirical_pvalue(result[1])
-            else:
-                results_pvalue[position] = result[0]
-
-        results_df = pd.DataFrame()
-        results_df["id"] = list(results_statistic.keys())
-        results_df["id"] = results_df["id"].astype(int)
-        results_df["window1_start"] = [el - window_size for el in results_statistic.keys()]
-        results_df["window2_end"] = [el + window_size for el in results_statistic.keys()]
-        results_df["statistic"] = list(results_statistic.values())
-        results_df["pvalue"] = list(results_pvalue.values())
-
+            from joblib import Parallel, delayed
+            rows = Parallel(n_jobs=n_jobs)(delayed(compare)(i) for i in starts)
+        results_df = pd.DataFrame(rows, columns=["id","window1_start","window2_end",
+                                                 "statistic","pvalue"])
         return results_df
 
     def fit(
@@ -409,6 +398,8 @@ class ChangeDetector:
         Returns:
             pd.DataFrame: Results containing statistics and p-values for each window.
         """
+        if use_empirical_pvalue and self.calibrated and (window_size,intra_window_step,gap) != self._reference_geometry:
+            raise ValueError("Calibration and monitoring must use the same window geometry")
         if use_empirical_pvalue and not self.calibrated:
             raise ValueError(
                 "Cannot use empirical p-values without calibration. "
@@ -461,6 +452,10 @@ class ChangeDetector:
         Returns:
             Union[list, pd.DataFrame, None]: Change points as a list or DataFrame, or None if no change points are found.
         """
+        from .block_permutation import positive_int
+        positive_int(persistence_r, "persistence_r")
+        if not 0 < alpha < 1:
+            raise ValueError("alpha must be strictly between zero and one")
         # Apply persistence rule if r > 1 (enhanced mode only)
         if persistence_r > 1 and self.mode == "enhanced":
             results_df = self._apply_persistence_rule(results_df.copy(), alpha, persistence_r)
@@ -470,7 +465,7 @@ class ChangeDetector:
                 results_df[results_df.pvalue <= alpha]
                 .sort_values(by="pvalue")
                 .reset_index(drop=True)
-                .loc[:max_pvalues_for_grouping, :]
+                .head(max_pvalues_for_grouping)
                 .sort_values(by="id")
                 .reset_index(drop=True)
             )
@@ -478,7 +473,8 @@ class ChangeDetector:
             change_points = results_df[results_df.pvalue <= alpha]
 
         if not change_points.empty:
-            change_points["group"] = None
+            results_df = results_df.copy().reset_index(drop=True)
+            results_df["group"] = np.nan
             values = change_points.id.values
 
             if not shift_group:
@@ -500,32 +496,15 @@ class ChangeDetector:
                 ids = results_df[results_df.id.isin(groups[key])].index
                 results_df.loc[ids, "group"] = key
 
-            if based_on == "pvalue":
-                cp_values = results_df.groupby(by="group")["pvalue"].min().reset_index().values
-                cp_id = []
-                for item in cp_values:
-                    group_name, pmin = item
-                    cp_id.append(
-                        int(np.round(
-                            np.median(results_df[(results_df.group == group_name) & (results_df.pvalue == pmin)].index)
-                        ))
-                    )
-            elif based_on == "statistic":
-                cp_values = results_df.groupby(by="group")["statistic"].max().reset_index().values
-                cp_id = []
-                for item in cp_values:
-                    group_name, stat_max = item
-                    cp_id.append(
-                        int(np.round(
-                            np.median(
-                                results_df[(results_df.group == group_name) & (results_df.statistic == stat_max)].index
-                            )
-                        ))
-                    )
-
-            else:
-                raise ValueError("Parameter 'based_on' should be 'statistic' or 'pvalue'.")
-
+            if based_on not in ("statistic", "pvalue"):
+                raise ValueError("Parameter based_on must be statistic or pvalue")
+            cp_id = []
+            for _, group in results_df.groupby("group"):
+                score = group[based_on]
+                best = score.min() if based_on == "pvalue" else score.max()
+                ties = group.index[score == best]
+                # Always select a genuinely optimal retained position.
+                cp_id.append(ties[(len(ties)-1)//2])
             cp = results_df.loc[cp_id]
 
             if max_no_changes:
@@ -551,7 +530,7 @@ class ChangeDetector:
         Apply persistence rule: only keep detections that have r consecutive rejections.
 
         A detection at position j is kept only if there exist r consecutive positions
-        (including j) where pvalue < alpha.
+        (including j) where pvalue <= alpha.
 
         Args:
             results_df: DataFrame with test results.
@@ -562,10 +541,10 @@ class ChangeDetector:
             Filtered DataFrame with only persistent detections.
         """
         if len(results_df) < persistence_r:
-            return results_df
+            return results_df.iloc[:0].copy()
 
         # Create binary rejection indicator
-        rejections = (results_df["pvalue"] < alpha).values
+        rejections = (results_df["pvalue"] <= alpha).values
 
         # Find runs of consecutive rejections of length >= r
         persistent_mask = np.zeros(len(rejections), dtype=bool)
@@ -592,163 +571,100 @@ class ChangeDetector:
 
 
 class OnlineChangeDetector(ChangeDetector):
+    """Causal local block permutation tests with an r-consecutive-hit alarm.
+
+    A result at boundary j requires rows through j+m-1 inclusive. The default
+    first boundary 2*m matches the previous scan grid; pass first_boundary=m
+    to start as early as possible. No calibration prefix is used. A fresh
+    cycle starts after the last row consumed by the previous alarm.
     """
-    Online sequential change detector with adaptive threshold recalibration
-    (mode='enhanced_faster').
+    def __init__(self, test_name: str = "KSTest", bn: int = 200,
+                 custom_test: Callable | None = None) -> None:
+        super().__init__(test_name=test_name, bn=bn, mode="enhanced_faster",
+                         custom_test=custom_test)
+        self.threshold = None  # No global raw-statistic cutoff.
+        self._reset()
 
-    Phase 0  – Calibrate θ from the first 2·window_size stable observations.
-    Phase 1  – Scan sequentially; if T > θ for persistence_r consecutive
-               windows → CP detected.
-    Phase 2  – Locate CP:
-                 fast     = argmax T among the (up to) last 3 hit positions.
-                 accurate = dense scan in [first_hit−m, first_hit+m].
-    After CP – Collect 2·window_size new observations, re-estimate θ, repeat.
+    def _reset(self):
+        self.detected_change_points = []
+        self.alarm_indices = []
+        self.alarms_ = []
+        self.scan_results_ = []
+        self.refinement_positions_ = []
 
-    Note: calibration with exactly 2·m points yields one (w1, w2) pair;
-    passing a larger stable prefix improves the threshold estimate.
-    """
+    def fit(self, df, window_size: int, shift: int = 10, alpha: float = 0.05,
+            persistence_r: int = 3, fast_or_accurate: str = "fast", *,
+            block_size: int = 1, block_gap: int = 0,
+            permutation_mode: str = "auto", n_permutations: int | None = None,
+            rng=None, first_boundary: int | None = None, store_trace=True, **kwargs) -> list[int]:
+        """Return estimated change points; alarm_indices records decision times.
 
-    def __init__(
-        self,
-        test_name: str = "KSTest",
-        bn: int = 200,
-        custom_test: Callable | None = None,
-    ) -> None:
-        super().__init__(
-            test_name=test_name,
-            bn=bn,
-            mode="enhanced_faster",
-            custom_test=custom_test,
-        )
-        self.threshold: float | None = None
-        self.detected_change_points: list[int] = []
-
-    # ==================== CALIBRATION ====================
-
-    def _estimate_threshold(
-        self,
-        data: np.ndarray,
-        window_size: int,
-        alpha: float,
-        shift: int = 1,
-        **kwargs,
-    ) -> float:
-        """(1-α) quantile of H₀ statistic from consecutive non-overlapping window pairs."""
-        statistics = []
-        for i in range(0, len(data) - 2 * window_size + 1, shift):
-            w1 = data[i : i + window_size]
-            w2 = data[i + window_size : i + 2 * window_size]
-            statistics.append(self._compute_test(w1, w2, **kwargs)[1])
-        if not statistics:
-            raise ValueError(
-                f"Calibration segment too short: need >= {2 * window_size} rows, "
-                f"got {len(data)}."
-            )
-        return float(np.quantile(statistics, 1.0 - alpha))
-
-    # ==================== CP LOCATION ====================
-
-    def _locate_cp(
-        self,
-        fast_or_accurate: str,
-        first_hit_pos: int,
-        hit_records: dict,
-        data: np.ndarray,
-        window_size: int,
-        **kwargs,
-    ) -> int:
+        block_size=1 permutes observation vectors. For serial dependence choose
+        an explicit temporal block length and validate the calibration. Each
+        window is split into slots with block_size retained rows followed by
+        block_gap unused rows. Local alpha does not control repeated testing.
+        Pass an integer rng for reproducible random allocations. The accurate
+        search is restricted to samples already observed at the alarm.
         """
-        fast:     argmax T among the (up to) last 3 hit positions.
-        accurate: dense scan in [first_hit−m, first_hit+m], return argmax T.
-        """
-        if fast_or_accurate == "fast":
-            candidates = sorted(hit_records.items())[-3:]
-            return int(max(candidates, key=lambda x: x[1])[0])
-
-        seg_start = max(0, first_hit_pos - window_size)
-        seg_end = min(len(data), first_hit_pos + window_size)
-        best_stat, best_pos = -np.inf, first_hit_pos
-        for i in range(seg_start, seg_end - 2 * window_size + 1):
-            stat = self._compute_test(
-                data[i : i + window_size],
-                data[i + window_size : i + 2 * window_size],
-                **kwargs,
-            )[1]
-            if stat > best_stat:
-                best_stat, best_pos = stat, i + window_size
-        return int(best_pos)
-
-    # ==================== MAIN LOOP ====================
-
-    def fit(  # type: ignore[override]
-        self,
-        df,
-        window_size: int,
-        shift: int = 10,
-        alpha: float = 0.05,
-        persistence_r: int = 3,
-        fast_or_accurate: str = "fast",
-        **kwargs,
-    ) -> list[int]:
-        """
-        Online CP detection: calibrate → scan → locate → recalibrate → repeat.
-        Returns list of detected CP positions (indices into the original series).
-        """
-        data = df.values if isinstance(df, pd.DataFrame) else np.asarray(df)
-        n, calib_size = len(data), 2 * window_size
-        self.window_size = window_size
-
-        if n < calib_size + window_size:
-            raise ValueError(
-                f"Data too short: need >= {calib_size + window_size} rows."
-            )
-
-        # Phase 0: initial calibration on first 2m stable points
-        theta = self._estimate_threshold(
-            data[:calib_size], window_size, alpha, shift, **kwargs
-        )
-
-        change_points: list[int] = []
-        hits, first_hit_pos = 0, None
-        hit_records: dict[int, float] = {}
-        ind = calib_size  # w1=[ind-m, ind), w2=[ind, ind+m), position=ind
-
-        while ind + window_size <= n:
-            stat = self._compute_test(
-                data[ind - window_size : ind],
-                data[ind : ind + window_size],
-                **kwargs,
-            )[1]
-
-            if stat > theta:
-                if first_hit_pos is None:
-                    first_hit_pos = ind
-                hits += 1
-                hit_records[ind] = stat
-
-                if hits >= persistence_r:
-                    cp = self._locate_cp(
-                        fast_or_accurate, first_hit_pos, hit_records,
-                        data, window_size, **kwargs,
-                    )
-                    change_points.append(cp)
-
-                    recalib_end = cp + calib_size
-                    hits, first_hit_pos, hit_records = 0, None, {}
-
-                    if recalib_end + window_size > n:
-                        break
-
-                    # Recalibrate on 2m observations right after the detected CP
-                    theta = self._estimate_threshold(
-                        data[cp : recalib_end], window_size, alpha, shift, **kwargs
-                    )
-                    ind = recalib_end
-                    continue
+        from .block_permutation import BlockPermutation, positive_int
+        self._reset()
+        x = np.asarray(df)
+        if x.ndim == 1:
+            x = x[:,None]
+        if x.ndim != 2 or not x.shape[1]:
+            raise ValueError("df must be an observation matrix")
+        m = self.window_size = positive_int(window_size, "window_size")
+        step = positive_int(shift, "shift")
+        r = positive_int(persistence_r, "persistence_r")
+        if not 0 < alpha < 1:
+            raise ValueError("alpha must be strictly between zero and one")
+        if fast_or_accurate not in ("fast","accurate"):
+            raise ValueError("fast_or_accurate must be fast or accurate")
+        j = 2*m if first_boundary is None else positive_int(first_boundary, "first_boundary")
+        if j < m or j+m > len(x):
+            raise ValueError("The first boundary must allow two complete windows")
+        test = BlockPermutation(self, m, block_size, block_gap,
+                                permutation_mode=permutation_mode,
+                                n_permutations=n_permutations, rng=rng, **kwargs)
+        self.alpha_ = float(alpha)
+        _, count, exact = test._plan(x.shape[1])
+        if alpha < 1.0 / (count if exact else test.draws+1):
+            import warnings
+            warnings.warn("The minimum attainable p-value exceeds alpha. "
+                          "Increase the number of blocks or Monte Carlo draws.",
+                          UserWarning, stacklevel=2)
+        cycle_start = 0
+        hits = []
+        while j+m <= len(x):
+            result = test.test(x[j-m:j],x[j:j+m])
+            last = j+m-1
+            hit = result.pvalue <= alpha
+            if store_trace:
+                self.scan_results_.append(dict(boundary=j, last=last,
+                    statistic=result.statistic, pvalue=result.pvalue, hit=hit,
+                    allocations=result.allocations, exact=result.exact))
+            if hit:
+                hits.append((j,result.statistic))
             else:
-                hits, first_hit_pos, hit_records = 0, None, {}
-
-            ind += shift
-
-        self.detected_change_points = change_points
-        return change_points
+                hits.clear()
+            if len(hits) < r:
+                j += step
+                continue
+            first = hits[0][0]
+            if fast_or_accurate == "fast":
+                cp = max(hits[-3:], key=lambda h: h[1])[0]
+            else:
+                # A candidate c needs [c-m, c+m). Never look beyond last.
+                lo = max(cycle_start + m, first - m)
+                hi = min(j, first + m)
+                positions = range(lo, hi+1)
+                self.refinement_positions_.append(list(positions))
+                cp = max(positions, key=lambda c: test.observed(x[c-m:c],x[c:c+m]))
+            self.detected_change_points.append(cp)
+            self.alarm_indices.append(last)
+            self.alarms_.append(dict(location=cp, alarm_index=last,
+                hit_positions=[pos for pos,_ in hits]))
+            cycle_start = last + 1
+            j = cycle_start + m
+            hits.clear()
+        return self.detected_change_points.copy()

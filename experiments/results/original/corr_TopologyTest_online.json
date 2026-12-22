@@ -1,0 +1,26 @@
+{
+  "case": "corr",
+  "method": "TopologyTest",
+  "mode": "online",
+  "cp": [
+    780
+  ],
+  "alarms": [
+    919
+  ],
+  "elapsed_s": 3.1858996549999574,
+  "settings": {
+    "window_size": 100,
+    "shift": 20,
+    "alpha": 0.05,
+    "persistence_r": 5,
+    "bn": 50,
+    "intra_window_step": 1,
+    "gap": 0,
+    "max_no_changes": null,
+    "loops": 50,
+    "seed": 20261220,
+    "curve_type": "betti_fast",
+    "fast_or_accurate": "fast"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case": "corr",
+  "method": "KSTest",
+  "mode": "online",
+  "cp": [],
+  "alarms": [],
+  "elapsed_s": 0.17573292500128446,
+  "settings": {
+    "window_size": 100,
+    "shift": 20,
+    "alpha": 0.05,
+    "persistence_r": 5,
+    "bn": 50,
+    "intra_window_step": 1,
+    "gap": 0,
+    "max_no_changes": null,
+    "fast_or_accurate": "fast"
+  }
+}
